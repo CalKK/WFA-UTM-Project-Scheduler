@@ -54,7 +54,20 @@ tbody tr { cursor:pointer; } tbody tr:hover { background:var(--blue-soft); }
 dialog { border:0; border-radius:12px; width:min(650px,92vw); box-shadow:0 20px 70px #17233b55; padding:28px; }
 dialog::backdrop { background:#17233b66; }
 .dialog-close { float:right; border:0; background:none; font-size:1.5rem; }
-#task-detail h2 { margin-top:0; padding-right:25px; }
-.detail-grid { display:grid; grid-template-columns:130px 1fr; gap:8px 12px; }
-.detail-grid strong { color:var(--muted); }
+#task-editor h2 { margin-top:0; padding-right:25px; }
+.editor-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.editor-grid label { display:flex; flex-direction:column; gap:5px; color:var(--muted); font-size:.82rem; }
+.editor-grid label.full,fieldset.full { grid-column:1/-1; }
+.editor-grid label.check { flex-direction:row; align-items:center; color:var(--ink); font-size:.9rem; }
+.editor-grid input,.editor-grid textarea { border:1px solid var(--line); border-radius:7px; padding:9px; color:var(--ink); font:inherit; }
+.editor-grid textarea { resize:vertical; }
+.editor-grid fieldset { border:1px solid var(--line); border-radius:8px; padding:12px; }
+#resource-editor { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.resource-edit-row { display:grid; grid-template-columns:minmax(120px,1fr) 85px; align-items:center; gap:8px; }
+.resource-edit-row label { display:flex; gap:6px; align-items:center; color:var(--ink); }
+.resource-edit-row input[type=number] { width:85px; }
+.editor-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
+.editor-actions button { border:1px solid var(--line); border-radius:7px; padding:9px 14px; background:#fff; }
+.editor-actions button.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
 @media(max-width:700px){ .topbar{align-items:flex-start;flex-direction:column}.top-actions{flex-wrap:wrap}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{flex-direction:column;align-items:stretch}.toolbar input,.toolbar select{width:100%}.timeline-row{grid-template-columns:180px 1fr}}
+@media(max-width:560px){ .editor-grid{grid-template-columns:1fr}.editor-grid label.full,fieldset.full{grid-column:auto}#resource-editor{grid-template-columns:1fr}}

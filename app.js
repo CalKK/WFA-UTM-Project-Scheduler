@@ -1,5 +1,12 @@
 const $ = (selector) => document.querySelector(selector);
 let plan;
+const DRAFT_KEY = "wfa-phase1-plan-draft";
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
 
 const parseDate = (value) => {
   const [year, month, day] = value.split("-").map(Number);
@@ -108,23 +115,54 @@ function renderTable() {
 function showTask(id) {
   const task = plan.tasks.find(t => t.id === id);
   if (!task) return;
-  const incoming = plan.links.filter(l => l.to === id).map(l => plan.tasks.find(t => t.id === l.from)?.name).filter(Boolean);
-  const outgoing = plan.links.filter(l => l.from === id).map(l => plan.tasks.find(t => t.id === l.to)?.name).filter(Boolean);
-  $("#task-detail").innerHTML = `
-    <h2>${task.name}</h2>
-    <div class="detail-grid">
-      <strong>WBS</strong><span>${task.n}</span>
-      <strong>Type</strong><span>${task.kind === "ms" ? "Milestone" : "Task"}</span>
-      <strong>Duration</strong><span>${task.dur} working days</span>
-      <strong>Not before</strong><span>${task.nb || "—"}</span>
-      <strong>Ongoing</strong><span>${task.ongoing ? "Yes" : "No"}</span>
-      <strong>Assigned</strong><span>${assignedNames(task) || "—"}</span>
-      <strong>Progress</strong><span>${task.pct || 0}%</span>
-      <strong>Predecessors</strong><span>${incoming.join("<br>") || "—"}</span>
-      <strong>Successors</strong><span>${outgoing.join("<br>") || "—"}</span>
-      <strong>Notes</strong><span>${task.notes || "—"}</span>
+  const form = $("#task-editor");
+  form.elements.id.value = task.id;
+  form.elements.name.value = task.name || "";
+  form.elements.milestone.checked = task.kind === "ms";
+  form.elements.ongoing.checked = Boolean(task.ongoing);
+  form.elements.dur.value = task.dur || 0;
+  form.elements.date.value = task.nb || "";
+  form.elements.cost.value = task.cost || 0;
+  form.elements.pct.value = task.pct || 0;
+  form.elements.notes.value = task.notes || "";
+
+  const assignments = new Map((task.as || []).map(assignment => [assignment.n, assignment.u || 0]));
+  $("#resource-editor").innerHTML = plan.resources.map(resource => {
+    const selected = assignments.has(resource.name);
+    const allocation = selected ? (assignments.get(resource.name) || "") : "";
+    return `<div class="resource-edit-row">
+      <label><input type="checkbox" name="resource" value="${escapeHtml(resource.name)}" ${selected ? "checked" : ""}> ${escapeHtml(resource.name)}</label>
+      <input type="number" name="allocation-${escapeHtml(resource.name)}" min="0" max="100" step="1" value="${escapeHtml(allocation)}" aria-label="${escapeHtml(resource.name)} allocation percent" title="Allocation percent">
     </div>`;
+  }).join("");
   $("#task-dialog").showModal();
+}
+
+function saveTask(form) {
+  const task = plan.tasks.find(item => item.id === form.elements.id.value);
+  if (!task) return;
+  task.name = form.elements.name.value.trim();
+  task.kind = form.elements.milestone.checked ? "ms" : "task";
+  task.ongoing = form.elements.ongoing.checked;
+  task.dur = Number(form.elements.dur.value || 0);
+  task.cost = Number(form.elements.cost.value || 0);
+  task.pct = Math.min(100, Math.max(0, Number(form.elements.pct.value || 0)));
+  task.notes = form.elements.notes.value;
+  if (form.elements.date.value) task.nb = form.elements.date.value;
+  else delete task.nb;
+
+  task.as = [...form.querySelectorAll('input[name="resource"]:checked')].map(input => {
+    const allocationInput = [...form.elements].find(element => element.name === `allocation-${input.value}`);
+    return { n: input.value, u: Number(allocationInput?.value || 0) };
+  });
+
+  localStorage.setItem(DRAFT_KEY, JSON.stringify(plan));
+  $("#task-dialog").close();
+  renderStats();
+  renderTable();
+  renderTimeline();
+  renderNetwork();
+  renderResources();
 }
 
 function renderTimeline() {
@@ -184,14 +222,25 @@ function renderResources() {
 
 async function init() {
   const response = await fetch("plan.json");
-  plan = await response.json();
+  const sourcePlan = await response.json();
+  try {
+    plan = JSON.parse(localStorage.getItem(DRAFT_KEY)) || sourcePlan;
+  } catch {
+    plan = sourcePlan;
+  }
   $("#plan-name").textContent = plan.meta.name;
   $("#plan-date").textContent = `Starts ${plan.meta.start} · ${plan.meta.cur} · ${plan.meta.hpd} h/day`;
   $("#download-json").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(plan, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
-    a.href = "plan.json";
-    a.download = "Strathmore WFA UTM system phase one (1).json";
+    a.href = URL.createObjectURL(blob);
+    a.download = "Strathmore WFA UTM system phase one (1) - edited.json";
     a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  $("#reset-plan").addEventListener("click", () => {
+    localStorage.removeItem(DRAFT_KEY);
+    location.reload();
   });
   renderStats();
   renderTable();
@@ -207,6 +256,11 @@ async function init() {
   $("#task-search").addEventListener("input", renderTable);
   $("#kind-filter").addEventListener("change", renderTable);
   $(".dialog-close").addEventListener("click", () => $("#task-dialog").close());
+  $("#cancel-edit").addEventListener("click", () => $("#task-dialog").close());
+  $("#task-editor").addEventListener("submit", event => {
+    event.preventDefault();
+    saveTask(event.currentTarget);
+  });
 }
 
 init().catch(error => {

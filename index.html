@@ -14,7 +14,8 @@
     </div>
     <div class="top-actions">
       <span id="plan-date" class="meta-pill"></span>
-      <button id="download-json" type="button">Download source JSON</button>
+      <button id="reset-plan" type="button">Reset draft</button>
+      <button id="download-json" type="button">Download JSON</button>
     </div>
   </header>
 
@@ -57,7 +58,25 @@
 
   <dialog id="task-dialog">
     <button class="dialog-close" aria-label="Close">×</button>
-    <div id="task-detail"></div>
+    <form id="task-editor">
+      <h2>Edit plan item</h2>
+      <input type="hidden" name="id">
+      <div class="editor-grid">
+        <label class="full">Name <input name="name" required></label>
+        <label class="check"><input name="milestone" type="checkbox"> Milestone</label>
+        <label class="check"><input name="ongoing" type="checkbox"> Ongoing</label>
+        <label>Duration (working days) <input name="dur" type="number" min="0" step="1"></label>
+        <label>Date / not-before <input name="date" type="date"></label>
+        <label>Fixed cost <input name="cost" type="number" min="0" step="0.01"></label>
+        <label>Done (%) <input name="pct" type="number" min="0" max="100" step="1"></label>
+        <fieldset class="full"><legend>Resources</legend><div id="resource-editor"></div></fieldset>
+        <label class="full">Notes <textarea name="notes" rows="5"></textarea></label>
+      </div>
+      <div class="editor-actions">
+        <button type="button" id="cancel-edit">Cancel</button>
+        <button type="submit" class="primary">Save item</button>
+      </div>
+    </form>
   </dialog>
 
   <script src="app.js"></script>
