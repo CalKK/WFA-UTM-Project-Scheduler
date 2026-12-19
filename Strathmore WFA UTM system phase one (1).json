@@ -1,0 +1,727 @@
+{
+  "format": "plan90",
+  "version": 1,
+  "meta": {
+    "name": "Strathmore/WFA UTM system: phase one",
+    "start": "2027-01-01",
+    "holidays": [],
+    "cur": "€",
+    "hpd": 8,
+    "sample": false
+  },
+  "tasks": [
+    {
+      "id": "m3-2",
+      "n": 11,
+      "name": "3.2 Transmit data to other nodes & central hub",
+      "kind": "ms",
+      "dur": 0,
+      "as": [],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 3.2, work package 3 Comms. Excel summary row (16 Jan – 14 Feb); shown as a milestone reached when its sub-tasks are done.",
+      "nb": "",
+      "ongoing": false,
+      "x": 440,
+      "y": 691
+    },
+    {
+      "id": "m4-2",
+      "n": 19,
+      "name": "4.2 Power Source (Solar)",
+      "kind": "ms",
+      "dur": 0,
+      "as": [],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 4.2, work package 4 Power. Excel summary row (23 Jan – 2 Feb); shown as a milestone reached when its sub-tasks are done.",
+      "nb": "",
+      "ongoing": false,
+      "x": 856,
+      "y": 826
+    },
+    {
+      "id": "m5-2",
+      "n": 23,
+      "name": "5.2 Mobile Set-up",
+      "kind": "ms",
+      "dur": 0,
+      "as": [],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 5.2, work package 5 Robustness of Mechanical Structure. Excel summary row (15 Feb – 22 Feb); shown as a milestone reached when its sub-tasks are done.",
+      "nb": "",
+      "ongoing": false,
+      "x": 232,
+      "y": 1151
+    },
+    {
+      "id": "m5-3",
+      "n": 26,
+      "name": "5.3 Weatherproof and environmentally controlled box",
+      "kind": "ms",
+      "dur": 0,
+      "as": [],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 5.3, work package 5 Robustness of Mechanical Structure. Excel summary row (23 Feb – 5 Mar); shown as a milestone reached when its sub-tasks are done.",
+      "nb": "",
+      "ongoing": false,
+      "x": 648,
+      "y": 1056
+    },
+    {
+      "id": "u1-1",
+      "n": 1,
+      "name": "1.1 Work Package Management",
+      "kind": "task",
+      "dur": 64,
+      "as": [
+        {
+          "n": "Mitchelle G.",
+          "u": 25
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 1.1, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).",
+      "nb": "",
+      "ongoing": true,
+      "x": 24,
+      "y": 30
+    },
+    {
+      "id": "u1-2",
+      "n": 2,
+      "name": "1.2 Strathmore Interface",
+      "kind": "task",
+      "dur": 64,
+      "as": [
+        {
+          "n": "Mitchelle G.",
+          "u": 25
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 1.2, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).",
+      "nb": "",
+      "ongoing": true,
+      "x": 24,
+      "y": 125
+    },
+    {
+      "id": "u1-3",
+      "n": 3,
+      "name": "1.3 Wings For Aid Interface",
+      "kind": "task",
+      "dur": 64,
+      "as": [
+        {
+          "n": "Mitchelle G.",
+          "u": 10
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 1.3, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).",
+      "nb": "",
+      "ongoing": true,
+      "x": 24,
+      "y": 220
+    },
+    {
+      "id": "u2-1",
+      "n": 4,
+      "name": "2.1 Raw SDR Readings",
+      "kind": "task",
+      "dur": 10,
+      "as": [
+        {
+          "n": "Jeremy K.",
+          "u": 20
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 2.1, work package 2 RF & Processing. Excel dates 1 Jan – 29 Jan 2027 = 21 working days.",
+      "nb": "",
+      "ongoing": false,
+      "x": 24,
+      "y": 355
+    },
+    {
+      "id": "u2-2",
+      "n": 5,
+      "name": "2.2 Read Plane Data (ADS-B)",
+      "kind": "task",
+      "dur": 5,
+      "as": [
+        {
+          "n": "Jeremy K.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 2.2, work package 2 RF & Processing. Excel dates 30 Jan – 5 Feb 2027 = 5 working days. Link from 2.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 232,
+      "y": 355
+    },
+    {
+      "id": "u2-3",
+      "n": 6,
+      "name": "2.3 Present on a downloaded map",
+      "kind": "task",
+      "dur": 3,
+      "as": [
+        {
+          "n": "Jeremy K.",
+          "u": 20
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 2.3, work package 2 RF & Processing. Excel dates 6 Feb – 10 Feb 2027 = 3 working days. Link from 2.2 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 440,
+      "y": 355
+    },
+    {
+      "id": "u2-4",
+      "n": 7,
+      "name": "2.4 Transfering to Raspberry pi4",
+      "kind": "task",
+      "dur": 5,
+      "as": [
+        {
+          "n": "Jeremy K.",
+          "u": 40
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 2.4, work package 2 RF & Processing. Excel dates 8 Feb – 12 Feb 2027 = 5 working days. Link from 2.2 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 440,
+      "y": 450
+    },
+    {
+      "id": "u2-5",
+      "n": 8,
+      "name": "2.5 Encode data",
+      "kind": "task",
+      "dur": 11,
+      "as": [
+        {
+          "n": "Jeremy K.",
+          "u": 25
+        },
+        {
+          "n": "Wayne L.",
+          "u": 20
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 2.5, work package 2 RF & Processing. Excel dates 10 Feb – 24 Feb 2027 = 11 working days. Kept on its Excel start date with a not-before date.",
+      "nb": "2027-02-10",
+      "ongoing": false,
+      "x": 440,
+      "y": 545
+    },
+    {
+      "id": "u3-1",
+      "n": 9,
+      "name": "3.1 Selection of Hardware",
+      "kind": "task",
+      "dur": 11,
+      "as": [
+        {
+          "n": "Wayne L.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 3.1, work package 3 Comms. Excel dates 1 Jan – 15 Jan 2027 = 11 working days.",
+      "nb": "",
+      "ongoing": false,
+      "x": 24,
+      "y": 680
+    },
+    {
+      "id": "u3-2-1",
+      "n": 10,
+      "name": "3.2.1 Infrastructure of Central Hub",
+      "kind": "task",
+      "dur": 20,
+      "as": [
+        {
+          "n": "Wayne L.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 3.2.1, work package 3 Comms. Excel dates 16 Jan – 14 Feb 2027 = 20 working days. Link from 3.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 232,
+      "y": 680
+    },
+    {
+      "id": "u3-3",
+      "n": 12,
+      "name": "3.3 Filtering and Error checking",
+      "kind": "task",
+      "dur": 7,
+      "as": [
+        {
+          "n": "Wayne L.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 3.3, work package 3 Comms. Excel dates 25 Feb – 5 Mar 2027 = 7 working days. Kept on its Excel start date with a not-before date.",
+      "nb": "2027-02-25",
+      "ongoing": false,
+      "x": 648,
+      "y": 680
+    },
+    {
+      "id": "u3-4",
+      "n": 13,
+      "name": "3.4 Present cumulative data on map",
+      "kind": "task",
+      "dur": 5,
+      "as": [
+        {
+          "n": "Wayne L.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 3.4, work package 3 Comms. Excel dates 8 Mar – 12 Mar 2027 = 5 working days. Link from 3.3 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 856,
+      "y": 680
+    },
+    {
+      "id": "u4-1",
+      "n": 14,
+      "name": "4.1 Power budget for components [GNSS, SDR, RPI]",
+      "kind": "task",
+      "dur": 10,
+      "as": [
+        {
+          "n": "Calvin K.",
+          "u": 30
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 4.1, work package 4 Power. Excel dates 15 Jan – 22 Jan 2027 = 6 working days. Kept on its Excel start date with a not-before date.",
+      "nb": "2027-01-11",
+      "ongoing": false,
+      "x": 24,
+      "y": 815
+    },
+    {
+      "id": "u4-2-1",
+      "n": 15,
+      "name": "4.2.1 Battery pack to MPPT charge controller",
+      "kind": "task",
+      "dur": 3,
+      "as": [
+        {
+          "n": "Noah M.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 4.2.1, work package 4 Power. Excel dates 25 Jan – 27 Jan 2027 = 3 working days. Link from 4.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 232,
+      "y": 815
+    },
+    {
+      "id": "u4-2-2",
+      "n": 16,
+      "name": "4.2.2 Configuring MPPT to battery pack",
+      "kind": "task",
+      "dur": 2,
+      "as": [
+        {
+          "n": "Calvin K.",
+          "u": 50
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 4.2.2, work package 4 Power. Excel dates 27 Jan – 28 Jan 2027 = 2 working days. Kept on its Excel start date with a not-before date.",
+      "nb": "2027-01-27",
+      "ongoing": false,
+      "x": 232,
+      "y": 910
+    },
+    {
+      "id": "u4-2-3",
+      "n": 17,
+      "name": "4.2.3 Connecting Solar array to MPPT",
+      "kind": "task",
+      "dur": 2,
+      "as": [
+        {
+          "n": "Noah M.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 4.2.3, work package 4 Power. Excel dates 28 Jan – 30 Jan 2027 = 2 working days. Link from 4.2.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 440,
+      "y": 815
+    },
+    {
+      "id": "u4-2-4",
+      "n": 18,
+      "name": "4.2.4 Connecting Battery pack to Inverter",
+      "kind": "task",
+      "dur": 2,
+      "as": [
+        {
+          "n": "Calvin K.",
+          "u": 50
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 4.2.4, work package 4 Power. Excel dates 1 Feb – 2 Feb 2027 = 2 working days. Link from 4.2.3 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 648,
+      "y": 815
+    },
+    {
+      "id": "u4-3",
+      "n": 20,
+      "name": "4.3 Storage & distribution [BESS & DC-DC Converter(s)]",
+      "kind": "task",
+      "dur": 18,
+      "as": [
+        {
+          "n": "Calvin K.",
+          "u": 50
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 4.3, work package 4 Power. Excel dates 3 Feb – 28 Feb 2027 = 18 working days. Link from 4.2 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 1064,
+      "y": 815
+    },
+    {
+      "id": "u5-1",
+      "n": 21,
+      "name": "5.1 Set-up Design",
+      "kind": "task",
+      "dur": 5,
+      "as": [
+        {
+          "n": "Noah M.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 5.1, work package 5 Robustness of Mechanical Structure. Excel dates 15 Feb – 19 Feb 2027 = 5 working days. Kept on its Excel start date with a not-before date.",
+      "nb": "2027-02-15",
+      "ongoing": false,
+      "x": 24,
+      "y": 1045
+    },
+    {
+      "id": "u5-2-1",
+      "n": 22,
+      "name": "5.2.1 Finding appropriate vehicle",
+      "kind": "task",
+      "dur": 6,
+      "as": [
+        {
+          "n": "Noah M.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 5.2.1, work package 5 Robustness of Mechanical Structure. Excel dates 16 Feb – 23 Feb 2027 = 6 working days. Kept on its Excel start date with a not-before date.",
+      "nb": "2027-02-16",
+      "ongoing": false,
+      "x": 24,
+      "y": 1140
+    },
+    {
+      "id": "u5-3-1",
+      "n": 24,
+      "name": "5.3.1 Box Designing",
+      "kind": "task",
+      "dur": 4,
+      "as": [
+        {
+          "n": "Noah M.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 5.3.1, work package 5 Robustness of Mechanical Structure. Excel dates 23 Feb – 26 Feb 2027 = 4 working days. Kept on its Excel start date with a not-before date.",
+      "nb": "2027-02-23",
+      "ongoing": false,
+      "x": 232,
+      "y": 1045
+    },
+    {
+      "id": "u5-3-2",
+      "n": 25,
+      "name": "5.3.2 Box Fabrication",
+      "kind": "task",
+      "dur": 5,
+      "as": [
+        {
+          "n": "Noah M.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 5.3.2, work package 5 Robustness of Mechanical Structure. Excel dates 1 Mar – 5 Mar 2027 = 5 working days. Link from 5.3.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 440,
+      "y": 1045
+    },
+    {
+      "id": "u5-4",
+      "n": 27,
+      "name": "5.4 Antennae Mounts and Lightning Protection",
+      "kind": "task",
+      "dur": 3,
+      "as": [
+        {
+          "n": "Noah M.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 5.4, work package 5 Robustness of Mechanical Structure. Excel dates 2 Mar – 4 Mar 2027 = 3 working days. Kept on its Excel start date with a not-before date.",
+      "nb": "2027-03-02",
+      "ongoing": false,
+      "x": 440,
+      "y": 1140
+    },
+    {
+      "id": "u5-5",
+      "n": 28,
+      "name": "5.5 Solar Panel Mounts",
+      "kind": "task",
+      "dur": 3,
+      "as": [
+        {
+          "n": "Noah M.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 5.5, work package 5 Robustness of Mechanical Structure. Excel dates 8 Mar – 10 Mar 2027 = 3 working days. Link from 5.3 inferred: this task starts the working day after that one ends. Check with the team.",
+      "nb": "",
+      "ongoing": false,
+      "x": 856,
+      "y": 1045
+    },
+    {
+      "id": "u6-1",
+      "n": 29,
+      "name": "6.1 Lab Testing",
+      "kind": "task",
+      "dur": 52,
+      "as": [
+        {
+          "n": "Anuarita N.",
+          "u": 50
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 6.1, work package 6 Lab and Field Testing. Excel dates 1 Jan – 15 Mar 2027 = 52 working days.",
+      "nb": "2027-01-18",
+      "ongoing": false,
+      "x": 24,
+      "y": 1275
+    },
+    {
+      "id": "u6-2",
+      "n": 30,
+      "name": "6.2 Field Testing",
+      "kind": "task",
+      "dur": 18,
+      "as": [
+        {
+          "n": "Anuarita N.",
+          "u": 100
+        }
+      ],
+      "cost": 0,
+      "pct": 0,
+      "notes": "Excel plan: WBS 6.2, work package 6 Lab and Field Testing. Excel dates 7 Mar – 31 Mar 2027 = 18 working days. Kept on its Excel start date with a not-before date.",
+      "nb": "2027-02-08",
+      "ongoing": false,
+      "x": 24,
+      "y": 1370
+    }
+  ],
+  "links": [
+    {
+      "id": "m4-2~u4-3",
+      "from": "m4-2",
+      "to": "u4-3"
+    },
+    {
+      "id": "m5-3~u5-5",
+      "from": "m5-3",
+      "to": "u5-5"
+    },
+    {
+      "id": "u2-1~u2-2",
+      "from": "u2-1",
+      "to": "u2-2"
+    },
+    {
+      "id": "u2-2~u2-3",
+      "from": "u2-2",
+      "to": "u2-3"
+    },
+    {
+      "id": "u2-2~u2-4",
+      "from": "u2-2",
+      "to": "u2-4"
+    },
+    {
+      "id": "u3-1~u3-2-1",
+      "from": "u3-1",
+      "to": "u3-2-1"
+    },
+    {
+      "id": "u3-2-1~m3-2",
+      "from": "u3-2-1",
+      "to": "m3-2"
+    },
+    {
+      "id": "u3-3~u3-4",
+      "from": "u3-3",
+      "to": "u3-4"
+    },
+    {
+      "id": "u4-1~u4-2-1",
+      "from": "u4-1",
+      "to": "u4-2-1"
+    },
+    {
+      "id": "u4-2-1~u4-2-3",
+      "from": "u4-2-1",
+      "to": "u4-2-3"
+    },
+    {
+      "id": "u4-2-2~m4-2",
+      "from": "u4-2-2",
+      "to": "m4-2"
+    },
+    {
+      "id": "u4-2-3~u4-2-4",
+      "from": "u4-2-3",
+      "to": "u4-2-4"
+    },
+    {
+      "id": "u4-2-4~m4-2",
+      "from": "u4-2-4",
+      "to": "m4-2"
+    },
+    {
+      "id": "u5-2-1~m5-2",
+      "from": "u5-2-1",
+      "to": "m5-2"
+    },
+    {
+      "id": "u5-3-1~u5-3-2",
+      "from": "u5-3-1",
+      "to": "u5-3-2"
+    },
+    {
+      "id": "u5-3-2~m5-3",
+      "from": "u5-3-2",
+      "to": "m5-3"
+    },
+    {
+      "id": "u2-5~u3-3",
+      "from": "u2-5",
+      "to": "u3-3"
+    },
+    {
+      "id": "m3-2~u3-3",
+      "from": "m3-2",
+      "to": "u3-3"
+    }
+  ],
+  "resources": [
+    {
+      "id": "rmxqkycmc1kp2",
+      "name": "Mitchelle G.",
+      "rate": 0,
+      "off": [],
+      "notes": ""
+    },
+    {
+      "id": "rmxra5ij1mk2f",
+      "name": "Jeremy K.",
+      "rate": 0,
+      "off": [],
+      "notes": ""
+    },
+    {
+      "id": "rmxra6znbyt9k",
+      "name": "Wayne L.",
+      "rate": 0,
+      "off": [],
+      "notes": ""
+    },
+    {
+      "id": "rmxrabi41z3mi",
+      "name": "Anuarita N.",
+      "rate": 0,
+      "off": [],
+      "notes": ""
+    },
+    {
+      "id": "rmxrafi32isnl",
+      "name": "Calvin K.",
+      "rate": 0,
+      "off": [],
+      "notes": ""
+    }
+  ]
+}

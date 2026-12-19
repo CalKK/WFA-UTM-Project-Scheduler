@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strathmore/WFA UTM — Phase One</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PROJECT PLAN</p>
+      <h1 id="plan-name">Loading plan…</h1>
+    </div>
+    <div class="top-actions">
+      <span id="plan-date" class="meta-pill"></span>
+      <button id="download-json" type="button">Download source JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" id="stats" aria-label="Plan summary"></section>
+
+    <nav class="tabs" aria-label="Plan views">
+      <button class="tab active" data-view="board">Task board</button>
+      <button class="tab" data-view="timeline">Timeline</button>
+      <button class="tab" data-view="dependencies">Dependencies</button>
+      <button class="tab" data-view="resources">Resources</button>
+    </nav>
+
+    <section id="board" class="view active">
+      <div class="toolbar">
+        <label>Search <input id="task-search" type="search" placeholder="Task name or WBS"></label>
+        <label>Type <select id="kind-filter"><option value="">All</option><option value="task">Tasks</option><option value="ms">Milestones</option></select></label>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>WBS / Task</th><th>Type</th><th>Duration</th><th>Not before</th><th>Assigned</th><th>Progress</th></tr></thead>
+        <tbody id="task-table"></tbody>
+      </table></div>
+    </section>
+
+    <section id="timeline" class="view">
+      <p class="notice">The source Plan90 file does not store calculated start dates. Bars below use dependencies and “not before” dates to form an earliest-schedule estimate; the source plan remains unchanged.</p>
+      <div id="timeline-chart" class="timeline-chart"></div>
+    </section>
+
+    <section id="dependencies" class="view">
+      <div class="network-wrap">
+        <svg id="network" role="img" aria-label="Task dependency network"></svg>
+      </div>
+    </section>
+
+    <section id="resources" class="view">
+      <div id="resource-list" class="resource-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="task-dialog">
+    <button class="dialog-close" aria-label="Close">×</button>
+    <div id="task-detail"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
