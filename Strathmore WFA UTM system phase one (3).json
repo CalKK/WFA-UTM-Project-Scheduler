@@ -19,7 +19,7 @@
       "as": [],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 3.2, work package 3 Comms. Excel summary row (16 Jan – 14 Feb); shown as a milestone reached when its sub-tasks are done.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 440,
@@ -64,7 +64,7 @@
       "as": [],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 5.3, work package 5 Robustness of Mechanical Structure. Excel summary row (23 Feb – 5 Mar); shown as a milestone reached when its sub-tasks are done.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 648,
@@ -75,16 +75,16 @@
       "n": 1,
       "name": "1.1 Work Package Management",
       "kind": "task",
-      "dur": 64,
+      "dur": 63,
       "as": [
         {
           "n": "Mitchelle G.",
-          "u": 25
+          "u": 10
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 1.1, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).",
+      "notes": "",
       "nb": "",
       "ongoing": true,
       "x": 24,
@@ -95,16 +95,16 @@
       "n": 2,
       "name": "1.2 Strathmore Interface",
       "kind": "task",
-      "dur": 64,
+      "dur": 63,
       "as": [
         {
           "n": "Mitchelle G.",
-          "u": 25
+          "u": 10
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 1.2, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).",
+      "notes": "",
       "nb": "",
       "ongoing": true,
       "x": 24,
@@ -115,16 +115,16 @@
       "n": 3,
       "name": "1.3 Wings For Aid Interface",
       "kind": "task",
-      "dur": 64,
+      "dur": 63,
       "as": [
         {
           "n": "Mitchelle G.",
-          "u": 10
+          "u": 5
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 1.3, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).",
+      "notes": "",
       "nb": "",
       "ongoing": true,
       "x": 24,
@@ -144,7 +144,7 @@
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 2.1, work package 2 RF & Processing. Excel dates 1 Jan – 29 Jan 2027 = 21 working days.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 24,
@@ -164,7 +164,7 @@
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 2.2, work package 2 RF & Processing. Excel dates 30 Jan – 5 Feb 2027 = 5 working days. Link from 2.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 232,
@@ -184,7 +184,7 @@
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 2.3, work package 2 RF & Processing. Excel dates 6 Feb – 10 Feb 2027 = 3 working days. Link from 2.2 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 440,
@@ -195,7 +195,7 @@
       "n": 7,
       "name": "2.4 Transfering to Raspberry pi4",
       "kind": "task",
-      "dur": 5,
+      "dur": 15,
       "as": [
         {
           "n": "Jeremy K.",
@@ -204,7 +204,7 @@
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 2.4, work package 2 RF & Processing. Excel dates 8 Feb – 12 Feb 2027 = 5 working days. Link from 2.2 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 440,
@@ -219,16 +219,20 @@
       "as": [
         {
           "n": "Jeremy K.",
-          "u": 25
+          "u": 10
         },
         {
           "n": "Wayne L.",
           "u": 20
+        },
+        {
+          "n": "Mitchelle G.",
+          "u": 25
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 2.5, work package 2 RF & Processing. Excel dates 10 Feb – 24 Feb 2027 = 11 working days. Kept on its Excel start date with a not-before date.",
+      "notes": "",
       "nb": "2027-02-10",
       "ongoing": false,
       "x": 440,
@@ -239,16 +243,20 @@
       "n": 9,
       "name": "3.1 Selection of Hardware",
       "kind": "task",
-      "dur": 11,
+      "dur": 10,
       "as": [
         {
           "n": "Wayne L.",
-          "u": 100
+          "u": 20
+        },
+        {
+          "n": "Jeremy K.",
+          "u": 10
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 3.1, work package 3 Comms. Excel dates 1 Jan – 15 Jan 2027 = 11 working days.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 24,
@@ -263,12 +271,16 @@
       "as": [
         {
           "n": "Wayne L.",
-          "u": 100
+          "u": 20
+        },
+        {
+          "n": "Mitchelle G.",
+          "u": 5
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 3.2.1, work package 3 Comms. Excel dates 16 Jan – 14 Feb 2027 = 20 working days. Link from 3.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 232,
@@ -279,16 +291,24 @@
       "n": 12,
       "name": "3.3 Filtering and Error checking",
       "kind": "task",
-      "dur": 7,
+      "dur": 10,
       "as": [
         {
           "n": "Wayne L.",
-          "u": 100
+          "u": 20
+        },
+        {
+          "n": "Jeremy K.",
+          "u": 10
+        },
+        {
+          "n": "Mitchelle G.",
+          "u": 20
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 3.3, work package 3 Comms. Excel dates 25 Feb – 5 Mar 2027 = 7 working days. Kept on its Excel start date with a not-before date.",
+      "notes": "",
       "nb": "2027-02-25",
       "ongoing": false,
       "x": 648,
@@ -303,12 +323,16 @@
       "as": [
         {
           "n": "Wayne L.",
-          "u": 100
+          "u": 25
+        },
+        {
+          "n": "Jeremy K.",
+          "u": 25
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 3.4, work package 3 Comms. Excel dates 8 Mar – 12 Mar 2027 = 5 working days. Link from 3.3 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 856,
@@ -324,11 +348,15 @@
         {
           "n": "Calvin K.",
           "u": 30
+        },
+        {
+          "n": "Noah M.",
+          "u": 20
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 4.1, work package 4 Power. Excel dates 15 Jan – 22 Jan 2027 = 6 working days. Kept on its Excel start date with a not-before date.",
+      "notes": "",
       "nb": "2027-01-11",
       "ongoing": false,
       "x": 24,
@@ -343,12 +371,16 @@
       "as": [
         {
           "n": "Noah M.",
-          "u": 100
+          "u": 50
+        },
+        {
+          "n": "Calvin K.",
+          "u": 50
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 4.2.1, work package 4 Power. Excel dates 25 Jan – 27 Jan 2027 = 3 working days. Link from 4.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 232,
@@ -368,7 +400,7 @@
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 4.2.2, work package 4 Power. Excel dates 27 Jan – 28 Jan 2027 = 2 working days. Kept on its Excel start date with a not-before date.",
+      "notes": "",
       "nb": "2027-01-27",
       "ongoing": false,
       "x": 232,
@@ -383,12 +415,16 @@
       "as": [
         {
           "n": "Noah M.",
-          "u": 100
+          "u": 50
+        },
+        {
+          "n": "Calvin K.",
+          "u": 50
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 4.2.3, work package 4 Power. Excel dates 28 Jan – 30 Jan 2027 = 2 working days. Link from 4.2.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 440,
@@ -404,11 +440,15 @@
         {
           "n": "Calvin K.",
           "u": 50
+        },
+        {
+          "n": "Noah M.",
+          "u": 30
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 4.2.4, work package 4 Power. Excel dates 1 Feb – 2 Feb 2027 = 2 working days. Link from 4.2.3 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 648,
@@ -423,12 +463,16 @@
       "as": [
         {
           "n": "Calvin K.",
-          "u": 50
+          "u": 30
+        },
+        {
+          "n": "Noah M.",
+          "u": 30
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 4.3, work package 4 Power. Excel dates 3 Feb – 28 Feb 2027 = 18 working days. Link from 4.2 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 1064,
@@ -443,12 +487,16 @@
       "as": [
         {
           "n": "Noah M.",
-          "u": 100
+          "u": 25
+        },
+        {
+          "n": "Wayne L.",
+          "u": 25
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 5.1, work package 5 Robustness of Mechanical Structure. Excel dates 15 Feb – 19 Feb 2027 = 5 working days. Kept on its Excel start date with a not-before date.",
+      "notes": "",
       "nb": "2027-02-15",
       "ongoing": false,
       "x": 24,
@@ -463,12 +511,16 @@
       "as": [
         {
           "n": "Noah M.",
-          "u": 100
+          "u": 5
+        },
+        {
+          "n": "Mitchelle G.",
+          "u": 5
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 5.2.1, work package 5 Robustness of Mechanical Structure. Excel dates 16 Feb – 23 Feb 2027 = 6 working days. Kept on its Excel start date with a not-before date.",
+      "notes": "",
       "nb": "2027-02-16",
       "ongoing": false,
       "x": 24,
@@ -483,12 +535,16 @@
       "as": [
         {
           "n": "Noah M.",
-          "u": 100
+          "u": 10
+        },
+        {
+          "n": "Wayne L.",
+          "u": 25
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 5.3.1, work package 5 Robustness of Mechanical Structure. Excel dates 23 Feb – 26 Feb 2027 = 4 working days. Kept on its Excel start date with a not-before date.",
+      "notes": "",
       "nb": "2027-02-23",
       "ongoing": false,
       "x": 232,
@@ -503,12 +559,16 @@
       "as": [
         {
           "n": "Noah M.",
-          "u": 100
+          "u": 10
+        },
+        {
+          "n": "Wayne L.",
+          "u": 10
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 5.3.2, work package 5 Robustness of Mechanical Structure. Excel dates 1 Mar – 5 Mar 2027 = 5 working days. Link from 5.3.1 inferred: this task starts the working day after that one ends. Check with the team.",
+      "notes": "",
       "nb": "",
       "ongoing": false,
       "x": 440,
@@ -523,12 +583,16 @@
       "as": [
         {
           "n": "Noah M.",
-          "u": 100
+          "u": 25
+        },
+        {
+          "n": "Wayne L.",
+          "u": 25
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 5.4, work package 5 Robustness of Mechanical Structure. Excel dates 2 Mar – 4 Mar 2027 = 3 working days. Kept on its Excel start date with a not-before date.",
+      "notes": "",
       "nb": "2027-03-02",
       "ongoing": false,
       "x": 440,
@@ -543,7 +607,11 @@
       "as": [
         {
           "n": "Noah M.",
-          "u": 100
+          "u": 30
+        },
+        {
+          "n": "Wayne L.",
+          "u": 30
         }
       ],
       "cost": 0,
@@ -563,12 +631,12 @@
       "as": [
         {
           "n": "Anuarita N.",
-          "u": 50
+          "u": 10
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 6.1, work package 6 Lab and Field Testing. Excel dates 1 Jan – 15 Mar 2027 = 52 working days.",
+      "notes": "",
       "nb": "2027-01-18",
       "ongoing": false,
       "x": 24,
@@ -583,12 +651,12 @@
       "as": [
         {
           "n": "Anuarita N.",
-          "u": 100
+          "u": 50
         }
       ],
       "cost": 0,
       "pct": 0,
-      "notes": "Excel plan: WBS 6.2, work package 6 Lab and Field Testing. Excel dates 7 Mar – 31 Mar 2027 = 18 working days. Kept on its Excel start date with a not-before date.",
+      "notes": "",
       "nb": "2027-02-08",
       "ongoing": false,
       "x": 24,
@@ -685,6 +753,11 @@
       "id": "m3-2~u3-3",
       "from": "m3-2",
       "to": "u3-3"
+    },
+    {
+      "id": "m5-3~u6-2",
+      "from": "m5-3",
+      "to": "u6-2"
     }
   ],
   "resources": [
@@ -719,6 +792,13 @@
     {
       "id": "rmxrafi32isnl",
       "name": "Calvin K.",
+      "rate": 0,
+      "off": [],
+      "notes": ""
+    },
+    {
+      "id": "rmxrpa30sr9pn",
+      "name": "Noah M.",
       "rate": 0,
       "off": [],
       "notes": ""
