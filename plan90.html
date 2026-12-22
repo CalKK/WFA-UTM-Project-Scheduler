@@ -28,7 +28,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 #mb::-webkit-scrollbar{display:none}
 #mb>button{flex:none;border:0;background:none;padding:0 12px;cursor:default;white-space:nowrap;font-weight:400}
 #mb>button.app{padding-left:16px}
-#mb>button[id^=download-]{font:400 12px var(--gen);padding:0 8px}
 #mb>button[aria-expanded=true]{background:var(--ink);color:var(--paper)}
 #st{margin-left:auto;flex:none;align-self:center;padding:0 14px;font:400 13px var(--gen);white-space:nowrap}
 .menu{position:fixed;z-index:30;background:var(--paper);border:1px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:2px 0;min-width:240px;font:16px var(--chi)}
@@ -89,6 +88,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 #chart .hit{stroke:transparent;stroke-width:14}
 #chart .ink,#chart .hd{fill:var(--ink)}
 #chart .hint{font:15px var(--gen)}
+#chart .gf{fill:none;stroke:var(--ink);stroke-dasharray:2 3;pointer-events:none}
+#chart .gl{font-weight:700;pointer-events:none}
 #rub{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3;pointer-events:none}
 #marq{fill:none;stroke:var(--ink);stroke-dasharray:3 3;pointer-events:none}
 </style>
@@ -121,6 +122,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bar{position:absolute;top:8px;height:14px;border:1px solid var(--ink);background:var(--dith)}
 .bar.c{background:var(--ink)}
 .bar.og{background:none;border-style:dashed}
+.tg{border:0;background:none;width:18px;padding:0;margin-right:2px;cursor:default;font-size:12px;color:inherit}
+.tl .r.g .nc{font-weight:700}
+.sb{position:absolute;top:10px;height:7px;background:var(--ink)}.sb::before,.sb::after{content:"";position:absolute;top:7px;border-top:5px solid var(--ink)}.sb::before{left:0;border-right:5px solid transparent}.sb::after{right:0;border-left:5px solid transparent}
 .slk{position:absolute;top:14px;height:5px;border-top:1px solid var(--ink);border-right:1px solid var(--ink)}
 .dia{position:absolute;top:8px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg) scale(.82)}
 .lab{position:absolute;top:0;line-height:30px;white-space:nowrap}
@@ -144,7 +148,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .et input:focus{border-color:var(--ink);outline:0;background:var(--paper)}
 .et input:disabled{border-color:transparent;opacity:.5}
 .et tr.c td,.et tr.c input{font-weight:700}
-.et .w1{width:16em}.et .w6{width:15em}.et .w5{width:10em}.et .w2{width:4.8em}.et .w3{width:9em}.et .w4{width:6.5em}
+.et .w1{width:16em}.et .w7{width:12em}.et select{border:1px solid transparent;background:transparent;font-size:15px;padding:5px 2px;max-width:12em;border-radius:0}.et select:hover,.et select:focus{border-color:var(--ink);outline:0}.et tr.grow input{font-weight:700}.et .gn{display:flex;align-items:center}.et .w6{width:15em}.et .w5{width:10em}.et .w2{width:4.8em}.et .w3{width:9em}.et .w4{width:6.5em}
 .et .x{border:0;background:none;width:36px;height:36px;font-size:18px;cursor:default}
 .et .x:hover{background:var(--ink);color:var(--paper)}
 .add{margin:14px 10px}
@@ -176,6 +180,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dlg input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
 .dlg input:disabled{opacity:.45}
 .dlg textarea{resize:vertical;font-family:var(--gen)}
+.dlg select{border:1px solid var(--ink);background:var(--paper);padding:5px 7px;font-size:16px;border-radius:0;width:100%}
 .dlg .u{display:flex;align-items:center;gap:8px}.dlg .u input{max-width:7.5em}
 .dlg .calc{font-size:13px;border-top:1px dotted var(--ink);margin-top:14px;padding-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px}
 .dlg .hint{font-size:13px}
@@ -192,736 +197,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <div id="scrim"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"></div></div>
 
-<script type="application/json" id="original-plan-data">
-{
-  "format": "plan90",
-  "version": 1,
-  "meta": {
-    "name": "Strathmore/WFA UTM system: phase one",
-    "start": "2027-01-01",
-    "holidays": [],
-    "cur": "€",
-    "hpd": 8,
-    "sample": false
-  },
-  "tasks": [
-    {
-      "id": "m3-2",
-      "n": 11,
-      "name": "3.2 Transmit data to other nodes & central hub",
-      "kind": "ms",
-      "dur": 0,
-      "as": [],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 3.2, work package 3 Comms. Excel summary row (16 Jan – 14 Feb); shown as a milestone reached when its sub-tasks are done.",
-      "nb": "",
-      "ongoing": false,
-      "x": 440,
-      "y": 691
-    },
-    {
-      "id": "m4-2",
-      "n": 19,
-      "name": "4.2 Power Source (Solar)",
-      "kind": "ms",
-      "dur": 0,
-      "as": [],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 4.2, work package 4 Power. Excel summary row (23 Jan – 2 Feb); shown as a milestone reached when its sub-tasks are done.",
-      "nb": "",
-      "ongoing": false,
-      "x": 856,
-      "y": 826
-    },
-    {
-      "id": "m5-2",
-      "n": 23,
-      "name": "5.2 Mobile Set-up",
-      "kind": "ms",
-      "dur": 0,
-      "as": [],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 5.2, work package 5 Robustness of Mechanical Structure. Excel summary row (15 Feb – 22 Feb); shown as a milestone reached when its sub-tasks are done.",
-      "nb": "",
-      "ongoing": false,
-      "x": 232,
-      "y": 1151
-    },
-    {
-      "id": "m5-3",
-      "n": 26,
-      "name": "5.3 Weatherproof and environmentally controlled box",
-      "kind": "ms",
-      "dur": 0,
-      "as": [],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 5.3, work package 5 Robustness of Mechanical Structure. Excel summary row (23 Feb – 5 Mar); shown as a milestone reached when its sub-tasks are done.",
-      "nb": "",
-      "ongoing": false,
-      "x": 648,
-      "y": 1056
-    },
-    {
-      "id": "u1-1",
-      "n": 1,
-      "name": "1.1 Work Package Management",
-      "kind": "task",
-      "dur": 64,
-      "as": [
-        {
-          "n": "Mitchelle G.",
-          "u": 25
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 1.1, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).",
-      "nb": "",
-      "ongoing": true,
-      "x": 24,
-      "y": 30
-    },
-    {
-      "id": "u1-2",
-      "n": 2,
-      "name": "1.2 Strathmore Interface",
-      "kind": "task",
-      "dur": 64,
-      "as": [
-        {
-          "n": "Mitchelle G.",
-          "u": 25
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 1.2, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).",
-      "nb": "",
-      "ongoing": true,
-      "x": 24,
-      "y": 125
-    },
-    {
-      "id": "u1-3",
-      "n": 3,
-      "name": "1.3 Wings For Aid Interface",
-      "kind": "task",
-      "dur": 64,
-      "as": [
-        {
-          "n": "Mitchelle G.",
-          "u": 10
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 1.3, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).",
-      "nb": "",
-      "ongoing": true,
-      "x": 24,
-      "y": 220
-    },
-    {
-      "id": "u2-1",
-      "n": 4,
-      "name": "2.1 Raw SDR Readings",
-      "kind": "task",
-      "dur": 10,
-      "as": [
-        {
-          "n": "Jeremy K.",
-          "u": 20
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 2.1, work package 2 RF & Processing. Excel dates 1 Jan – 29 Jan 2027 = 21 working days.",
-      "nb": "",
-      "ongoing": false,
-      "x": 24,
-      "y": 355
-    },
-    {
-      "id": "u2-2",
-      "n": 5,
-      "name": "2.2 Read Plane Data (ADS-B)",
-      "kind": "task",
-      "dur": 5,
-      "as": [
-        {
-          "n": "Jeremy K.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 2.2, work package 2 RF & Processing. Excel dates 30 Jan – 5 Feb 2027 = 5 working days. Link from 2.1 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 232,
-      "y": 355
-    },
-    {
-      "id": "u2-3",
-      "n": 6,
-      "name": "2.3 Present on a downloaded map",
-      "kind": "task",
-      "dur": 3,
-      "as": [
-        {
-          "n": "Jeremy K.",
-          "u": 20
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 2.3, work package 2 RF & Processing. Excel dates 6 Feb – 10 Feb 2027 = 3 working days. Link from 2.2 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 440,
-      "y": 355
-    },
-    {
-      "id": "u2-4",
-      "n": 7,
-      "name": "2.4 Transfering to Raspberry pi4",
-      "kind": "task",
-      "dur": 5,
-      "as": [
-        {
-          "n": "Jeremy K.",
-          "u": 40
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 2.4, work package 2 RF & Processing. Excel dates 8 Feb – 12 Feb 2027 = 5 working days. Link from 2.2 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 440,
-      "y": 450
-    },
-    {
-      "id": "u2-5",
-      "n": 8,
-      "name": "2.5 Encode data",
-      "kind": "task",
-      "dur": 11,
-      "as": [
-        {
-          "n": "Jeremy K.",
-          "u": 25
-        },
-        {
-          "n": "Wayne L.",
-          "u": 20
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 2.5, work package 2 RF & Processing. Excel dates 10 Feb – 24 Feb 2027 = 11 working days. Kept on its Excel start date with a not-before date.",
-      "nb": "2027-02-10",
-      "ongoing": false,
-      "x": 440,
-      "y": 545
-    },
-    {
-      "id": "u3-1",
-      "n": 9,
-      "name": "3.1 Selection of Hardware",
-      "kind": "task",
-      "dur": 11,
-      "as": [
-        {
-          "n": "Wayne L.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 3.1, work package 3 Comms. Excel dates 1 Jan – 15 Jan 2027 = 11 working days.",
-      "nb": "",
-      "ongoing": false,
-      "x": 24,
-      "y": 680
-    },
-    {
-      "id": "u3-2-1",
-      "n": 10,
-      "name": "3.2.1 Infrastructure of Central Hub",
-      "kind": "task",
-      "dur": 20,
-      "as": [
-        {
-          "n": "Wayne L.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 3.2.1, work package 3 Comms. Excel dates 16 Jan – 14 Feb 2027 = 20 working days. Link from 3.1 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 232,
-      "y": 680
-    },
-    {
-      "id": "u3-3",
-      "n": 12,
-      "name": "3.3 Filtering and Error checking",
-      "kind": "task",
-      "dur": 7,
-      "as": [
-        {
-          "n": "Wayne L.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 3.3, work package 3 Comms. Excel dates 25 Feb – 5 Mar 2027 = 7 working days. Kept on its Excel start date with a not-before date.",
-      "nb": "2027-02-25",
-      "ongoing": false,
-      "x": 648,
-      "y": 680
-    },
-    {
-      "id": "u3-4",
-      "n": 13,
-      "name": "3.4 Present cumulative data on map",
-      "kind": "task",
-      "dur": 5,
-      "as": [
-        {
-          "n": "Wayne L.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 3.4, work package 3 Comms. Excel dates 8 Mar – 12 Mar 2027 = 5 working days. Link from 3.3 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 856,
-      "y": 680
-    },
-    {
-      "id": "u4-1",
-      "n": 14,
-      "name": "4.1 Power budget for components [GNSS, SDR, RPI]",
-      "kind": "task",
-      "dur": 10,
-      "as": [
-        {
-          "n": "Calvin K.",
-          "u": 30
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 4.1, work package 4 Power. Excel dates 15 Jan – 22 Jan 2027 = 6 working days. Kept on its Excel start date with a not-before date.",
-      "nb": "2027-01-11",
-      "ongoing": false,
-      "x": 24,
-      "y": 815
-    },
-    {
-      "id": "u4-2-1",
-      "n": 15,
-      "name": "4.2.1 Battery pack to MPPT charge controller",
-      "kind": "task",
-      "dur": 3,
-      "as": [
-        {
-          "n": "Noah M.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 4.2.1, work package 4 Power. Excel dates 25 Jan – 27 Jan 2027 = 3 working days. Link from 4.1 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 232,
-      "y": 815
-    },
-    {
-      "id": "u4-2-2",
-      "n": 16,
-      "name": "4.2.2 Configuring MPPT to battery pack",
-      "kind": "task",
-      "dur": 2,
-      "as": [
-        {
-          "n": "Calvin K.",
-          "u": 50
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 4.2.2, work package 4 Power. Excel dates 27 Jan – 28 Jan 2027 = 2 working days. Kept on its Excel start date with a not-before date.",
-      "nb": "2027-01-27",
-      "ongoing": false,
-      "x": 232,
-      "y": 910
-    },
-    {
-      "id": "u4-2-3",
-      "n": 17,
-      "name": "4.2.3 Connecting Solar array to MPPT",
-      "kind": "task",
-      "dur": 2,
-      "as": [
-        {
-          "n": "Noah M.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 4.2.3, work package 4 Power. Excel dates 28 Jan – 30 Jan 2027 = 2 working days. Link from 4.2.1 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 440,
-      "y": 815
-    },
-    {
-      "id": "u4-2-4",
-      "n": 18,
-      "name": "4.2.4 Connecting Battery pack to Inverter",
-      "kind": "task",
-      "dur": 2,
-      "as": [
-        {
-          "n": "Calvin K.",
-          "u": 50
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 4.2.4, work package 4 Power. Excel dates 1 Feb – 2 Feb 2027 = 2 working days. Link from 4.2.3 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 648,
-      "y": 815
-    },
-    {
-      "id": "u4-3",
-      "n": 20,
-      "name": "4.3 Storage & distribution [BESS & DC-DC Converter(s)]",
-      "kind": "task",
-      "dur": 18,
-      "as": [
-        {
-          "n": "Calvin K.",
-          "u": 50
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 4.3, work package 4 Power. Excel dates 3 Feb – 28 Feb 2027 = 18 working days. Link from 4.2 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 1064,
-      "y": 815
-    },
-    {
-      "id": "u5-1",
-      "n": 21,
-      "name": "5.1 Set-up Design",
-      "kind": "task",
-      "dur": 5,
-      "as": [
-        {
-          "n": "Noah M.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 5.1, work package 5 Robustness of Mechanical Structure. Excel dates 15 Feb – 19 Feb 2027 = 5 working days. Kept on its Excel start date with a not-before date.",
-      "nb": "2027-02-15",
-      "ongoing": false,
-      "x": 24,
-      "y": 1045
-    },
-    {
-      "id": "u5-2-1",
-      "n": 22,
-      "name": "5.2.1 Finding appropriate vehicle",
-      "kind": "task",
-      "dur": 6,
-      "as": [
-        {
-          "n": "Noah M.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 5.2.1, work package 5 Robustness of Mechanical Structure. Excel dates 16 Feb – 23 Feb 2027 = 6 working days. Kept on its Excel start date with a not-before date.",
-      "nb": "2027-02-16",
-      "ongoing": false,
-      "x": 24,
-      "y": 1140
-    },
-    {
-      "id": "u5-3-1",
-      "n": 24,
-      "name": "5.3.1 Box Designing",
-      "kind": "task",
-      "dur": 4,
-      "as": [
-        {
-          "n": "Noah M.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 5.3.1, work package 5 Robustness of Mechanical Structure. Excel dates 23 Feb – 26 Feb 2027 = 4 working days. Kept on its Excel start date with a not-before date.",
-      "nb": "2027-02-23",
-      "ongoing": false,
-      "x": 232,
-      "y": 1045
-    },
-    {
-      "id": "u5-3-2",
-      "n": 25,
-      "name": "5.3.2 Box Fabrication",
-      "kind": "task",
-      "dur": 5,
-      "as": [
-        {
-          "n": "Noah M.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 5.3.2, work package 5 Robustness of Mechanical Structure. Excel dates 1 Mar – 5 Mar 2027 = 5 working days. Link from 5.3.1 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 440,
-      "y": 1045
-    },
-    {
-      "id": "u5-4",
-      "n": 27,
-      "name": "5.4 Antennae Mounts and Lightning Protection",
-      "kind": "task",
-      "dur": 3,
-      "as": [
-        {
-          "n": "Noah M.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 5.4, work package 5 Robustness of Mechanical Structure. Excel dates 2 Mar – 4 Mar 2027 = 3 working days. Kept on its Excel start date with a not-before date.",
-      "nb": "2027-03-02",
-      "ongoing": false,
-      "x": 440,
-      "y": 1140
-    },
-    {
-      "id": "u5-5",
-      "n": 28,
-      "name": "5.5 Solar Panel Mounts",
-      "kind": "task",
-      "dur": 3,
-      "as": [
-        {
-          "n": "Noah M.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 5.5, work package 5 Robustness of Mechanical Structure. Excel dates 8 Mar – 10 Mar 2027 = 3 working days. Link from 5.3 inferred: this task starts the working day after that one ends. Check with the team.",
-      "nb": "",
-      "ongoing": false,
-      "x": 856,
-      "y": 1045
-    },
-    {
-      "id": "u6-1",
-      "n": 29,
-      "name": "6.1 Lab Testing",
-      "kind": "task",
-      "dur": 52,
-      "as": [
-        {
-          "n": "Anuarita N.",
-          "u": 50
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 6.1, work package 6 Lab and Field Testing. Excel dates 1 Jan – 15 Mar 2027 = 52 working days.",
-      "nb": "2027-01-18",
-      "ongoing": false,
-      "x": 24,
-      "y": 1275
-    },
-    {
-      "id": "u6-2",
-      "n": 30,
-      "name": "6.2 Field Testing",
-      "kind": "task",
-      "dur": 18,
-      "as": [
-        {
-          "n": "Anuarita N.",
-          "u": 100
-        }
-      ],
-      "cost": 0,
-      "pct": 0,
-      "notes": "Excel plan: WBS 6.2, work package 6 Lab and Field Testing. Excel dates 7 Mar – 31 Mar 2027 = 18 working days. Kept on its Excel start date with a not-before date.",
-      "nb": "2027-02-08",
-      "ongoing": false,
-      "x": 24,
-      "y": 1370
-    }
-  ],
-  "links": [
-    {
-      "id": "m4-2~u4-3",
-      "from": "m4-2",
-      "to": "u4-3"
-    },
-    {
-      "id": "m5-3~u5-5",
-      "from": "m5-3",
-      "to": "u5-5"
-    },
-    {
-      "id": "u2-1~u2-2",
-      "from": "u2-1",
-      "to": "u2-2"
-    },
-    {
-      "id": "u2-2~u2-3",
-      "from": "u2-2",
-      "to": "u2-3"
-    },
-    {
-      "id": "u2-2~u2-4",
-      "from": "u2-2",
-      "to": "u2-4"
-    },
-    {
-      "id": "u3-1~u3-2-1",
-      "from": "u3-1",
-      "to": "u3-2-1"
-    },
-    {
-      "id": "u3-2-1~m3-2",
-      "from": "u3-2-1",
-      "to": "m3-2"
-    },
-    {
-      "id": "u3-3~u3-4",
-      "from": "u3-3",
-      "to": "u3-4"
-    },
-    {
-      "id": "u4-1~u4-2-1",
-      "from": "u4-1",
-      "to": "u4-2-1"
-    },
-    {
-      "id": "u4-2-1~u4-2-3",
-      "from": "u4-2-1",
-      "to": "u4-2-3"
-    },
-    {
-      "id": "u4-2-2~m4-2",
-      "from": "u4-2-2",
-      "to": "m4-2"
-    },
-    {
-      "id": "u4-2-3~u4-2-4",
-      "from": "u4-2-3",
-      "to": "u4-2-4"
-    },
-    {
-      "id": "u4-2-4~m4-2",
-      "from": "u4-2-4",
-      "to": "m4-2"
-    },
-    {
-      "id": "u5-2-1~m5-2",
-      "from": "u5-2-1",
-      "to": "m5-2"
-    },
-    {
-      "id": "u5-3-1~u5-3-2",
-      "from": "u5-3-1",
-      "to": "u5-3-2"
-    },
-    {
-      "id": "u5-3-2~m5-3",
-      "from": "u5-3-2",
-      "to": "m5-3"
-    },
-    {
-      "id": "u2-5~u3-3",
-      "from": "u2-5",
-      "to": "u3-3"
-    },
-    {
-      "id": "m3-2~u3-3",
-      "from": "m3-2",
-      "to": "u3-3"
-    }
-  ],
-  "resources": [
-    {
-      "id": "rmxqkycmc1kp2",
-      "name": "Mitchelle G.",
-      "rate": 0,
-      "off": [],
-      "notes": ""
-    },
-    {
-      "id": "rmxra5ij1mk2f",
-      "name": "Jeremy K.",
-      "rate": 0,
-      "off": [],
-      "notes": ""
-    },
-    {
-      "id": "rmxra6znbyt9k",
-      "name": "Wayne L.",
-      "rate": 0,
-      "off": [],
-      "notes": ""
-    },
-    {
-      "id": "rmxrabi41z3mi",
-      "name": "Anuarita N.",
-      "rate": 0,
-      "off": [],
-      "notes": ""
-    },
-    {
-      "id": "rmxrafi32isnl",
-      "name": "Calvin K.",
-      "rate": 0,
-      "off": [],
-      "notes": ""
-    }
-  ]
-}
-</script>
-<script type="application/json" id="plan-data">{"format":"plan90","version":1,"meta":{"name":"Strathmore/WFA UTM system: phase one","start":"2027-01-01","holidays":[],"cur":"€","hpd":8,"sample":false},"tasks":[{"id":"m3-2","n":11,"name":"3.2 Transmit data to other nodes \u0026 central hub","kind":"ms","dur":0,"as":[],"cost":0,"pct":0,"notes":"Excel plan: WBS 3.2, work package 3 Comms. Excel summary row (16 Jan – 14 Feb); shown as a milestone reached when its sub-tasks are done.","nb":"","ongoing":false,"x":440,"y":691},{"id":"m4-2","n":19,"name":"4.2 Power Source (Solar)","kind":"ms","dur":0,"as":[],"cost":0,"pct":0,"notes":"Excel plan: WBS 4.2, work package 4 Power. Excel summary row (23 Jan – 2 Feb); shown as a milestone reached when its sub-tasks are done.","nb":"","ongoing":false,"x":856,"y":826},{"id":"m5-2","n":23,"name":"5.2 Mobile Set-up","kind":"ms","dur":0,"as":[],"cost":0,"pct":0,"notes":"Excel plan: WBS 5.2, work package 5 Robustness of Mechanical Structure. Excel summary row (15 Feb – 22 Feb); shown as a milestone reached when its sub-tasks are done.","nb":"","ongoing":false,"x":232,"y":1151},{"id":"m5-3","n":26,"name":"5.3 Weatherproof and environmentally controlled box","kind":"ms","dur":0,"as":[],"cost":0,"pct":0,"notes":"Excel plan: WBS 5.3, work package 5 Robustness of Mechanical Structure. Excel summary row (23 Feb – 5 Mar); shown as a milestone reached when its sub-tasks are done.","nb":"","ongoing":false,"x":648,"y":1056},{"id":"u1-1","n":1,"name":"1.1 Work Package Management","kind":"task","dur":64,"as":[{"n":"Mitchelle G.","u":25}],"cost":0,"pct":0,"notes":"Excel plan: WBS 1.1, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).","nb":"","ongoing":true,"x":24,"y":30},{"id":"u1-2","n":2,"name":"1.2 Strathmore Interface","kind":"task","dur":64,"as":[{"n":"Mitchelle G.","u":25}],"cost":0,"pct":0,"notes":"Excel plan: WBS 1.2, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).","nb":"","ongoing":true,"x":24,"y":125},{"id":"u1-3","n":3,"name":"1.3 Wings For Aid Interface","kind":"task","dur":64,"as":[{"n":"Mitchelle G.","u":10}],"cost":0,"pct":0,"notes":"Excel plan: WBS 1.3, work package 1 Project Management. The Excel gives no dates for this task; it is shown as ongoing for the whole phase (an assumption).","nb":"","ongoing":true,"x":24,"y":220},{"id":"u2-1","n":4,"name":"2.1 Raw SDR Readings","kind":"task","dur":10,"as":[{"n":"Jeremy K.","u":20}],"cost":0,"pct":0,"notes":"Excel plan: WBS 2.1, work package 2 RF \u0026 Processing. Excel dates 1 Jan – 29 Jan 2027 = 21 working days.","nb":"","ongoing":false,"x":24,"y":355},{"id":"u2-2","n":5,"name":"2.2 Read Plane Data (ADS-B)","kind":"task","dur":5,"as":[{"n":"Jeremy K.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 2.2, work package 2 RF \u0026 Processing. Excel dates 30 Jan – 5 Feb 2027 = 5 working days. Link from 2.1 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":232,"y":355},{"id":"u2-3","n":6,"name":"2.3 Present on a downloaded map","kind":"task","dur":3,"as":[{"n":"Jeremy K.","u":20}],"cost":0,"pct":0,"notes":"Excel plan: WBS 2.3, work package 2 RF \u0026 Processing. Excel dates 6 Feb – 10 Feb 2027 = 3 working days. Link from 2.2 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":440,"y":355},{"id":"u2-4","n":7,"name":"2.4 Transfering to Raspberry pi4","kind":"task","dur":5,"as":[{"n":"Jeremy K.","u":40}],"cost":0,"pct":0,"notes":"Excel plan: WBS 2.4, work package 2 RF \u0026 Processing. Excel dates 8 Feb – 12 Feb 2027 = 5 working days. Link from 2.2 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":440,"y":450},{"id":"u2-5","n":8,"name":"2.5 Encode data","kind":"task","dur":11,"as":[{"n":"Jeremy K.","u":25},{"n":"Wayne L.","u":20}],"cost":0,"pct":0,"notes":"Excel plan: WBS 2.5, work package 2 RF \u0026 Processing. Excel dates 10 Feb – 24 Feb 2027 = 11 working days. Kept on its Excel start date with a not-before date.","nb":"2027-02-10","ongoing":false,"x":440,"y":545},{"id":"u3-1","n":9,"name":"3.1 Selection of Hardware","kind":"task","dur":11,"as":[{"n":"Wayne L.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 3.1, work package 3 Comms. Excel dates 1 Jan – 15 Jan 2027 = 11 working days.","nb":"","ongoing":false,"x":24,"y":680},{"id":"u3-2-1","n":10,"name":"3.2.1 Infrastructure of Central Hub","kind":"task","dur":20,"as":[{"n":"Wayne L.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 3.2.1, work package 3 Comms. Excel dates 16 Jan – 14 Feb 2027 = 20 working days. Link from 3.1 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":232,"y":680},{"id":"u3-3","n":12,"name":"3.3 Filtering and Error checking","kind":"task","dur":7,"as":[{"n":"Wayne L.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 3.3, work package 3 Comms. Excel dates 25 Feb – 5 Mar 2027 = 7 working days. Kept on its Excel start date with a not-before date.","nb":"2027-02-25","ongoing":false,"x":648,"y":680},{"id":"u3-4","n":13,"name":"3.4 Present cumulative data on map","kind":"task","dur":5,"as":[{"n":"Wayne L.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 3.4, work package 3 Comms. Excel dates 8 Mar – 12 Mar 2027 = 5 working days. Link from 3.3 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":856,"y":680},{"id":"u4-1","n":14,"name":"4.1 Power budget for components [GNSS, SDR, RPI]","kind":"task","dur":10,"as":[{"n":"Calvin K.","u":30}],"cost":0,"pct":0,"notes":"Excel plan: WBS 4.1, work package 4 Power. Excel dates 15 Jan – 22 Jan 2027 = 6 working days. Kept on its Excel start date with a not-before date.","nb":"2027-01-11","ongoing":false,"x":24,"y":815},{"id":"u4-2-1","n":15,"name":"4.2.1 Battery pack to MPPT charge controller","kind":"task","dur":3,"as":[{"n":"Noah M.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 4.2.1, work package 4 Power. Excel dates 25 Jan – 27 Jan 2027 = 3 working days. Link from 4.1 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":232,"y":815},{"id":"u4-2-2","n":16,"name":"4.2.2 Configuring MPPT to battery pack","kind":"task","dur":2,"as":[{"n":"Calvin K.","u":50}],"cost":0,"pct":0,"notes":"Excel plan: WBS 4.2.2, work package 4 Power. Excel dates 27 Jan – 28 Jan 2027 = 2 working days. Kept on its Excel start date with a not-before date.","nb":"2027-01-27","ongoing":false,"x":232,"y":910},{"id":"u4-2-3","n":17,"name":"4.2.3 Connecting Solar array to MPPT","kind":"task","dur":2,"as":[{"n":"Noah M.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 4.2.3, work package 4 Power. Excel dates 28 Jan – 30 Jan 2027 = 2 working days. Link from 4.2.1 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":440,"y":815},{"id":"u4-2-4","n":18,"name":"4.2.4 Connecting Battery pack to Inverter","kind":"task","dur":2,"as":[{"n":"Calvin K.","u":50}],"cost":0,"pct":0,"notes":"Excel plan: WBS 4.2.4, work package 4 Power. Excel dates 1 Feb – 2 Feb 2027 = 2 working days. Link from 4.2.3 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":648,"y":815},{"id":"u4-3","n":20,"name":"4.3 Storage \u0026 distribution [BESS \u0026 DC-DC Converter(s)]","kind":"task","dur":18,"as":[{"n":"Calvin K.","u":50}],"cost":0,"pct":0,"notes":"Excel plan: WBS 4.3, work package 4 Power. Excel dates 3 Feb – 28 Feb 2027 = 18 working days. Link from 4.2 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":1064,"y":815},{"id":"u5-1","n":21,"name":"5.1 Set-up Design","kind":"task","dur":5,"as":[{"n":"Noah M.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 5.1, work package 5 Robustness of Mechanical Structure. Excel dates 15 Feb – 19 Feb 2027 = 5 working days. Kept on its Excel start date with a not-before date.","nb":"2027-02-15","ongoing":false,"x":24,"y":1045},{"id":"u5-2-1","n":22,"name":"5.2.1 Finding appropriate vehicle","kind":"task","dur":6,"as":[{"n":"Noah M.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 5.2.1, work package 5 Robustness of Mechanical Structure. Excel dates 16 Feb – 23 Feb 2027 = 6 working days. Kept on its Excel start date with a not-before date.","nb":"2027-02-16","ongoing":false,"x":24,"y":1140},{"id":"u5-3-1","n":24,"name":"5.3.1 Box Designing","kind":"task","dur":4,"as":[{"n":"Noah M.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 5.3.1, work package 5 Robustness of Mechanical Structure. Excel dates 23 Feb – 26 Feb 2027 = 4 working days. Kept on its Excel start date with a not-before date.","nb":"2027-02-23","ongoing":false,"x":232,"y":1045},{"id":"u5-3-2","n":25,"name":"5.3.2 Box Fabrication","kind":"task","dur":5,"as":[{"n":"Noah M.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 5.3.2, work package 5 Robustness of Mechanical Structure. Excel dates 1 Mar – 5 Mar 2027 = 5 working days. Link from 5.3.1 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":440,"y":1045},{"id":"u5-4","n":27,"name":"5.4 Antennae Mounts and Lightning Protection","kind":"task","dur":3,"as":[{"n":"Noah M.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 5.4, work package 5 Robustness of Mechanical Structure. Excel dates 2 Mar – 4 Mar 2027 = 3 working days. Kept on its Excel start date with a not-before date.","nb":"2027-03-02","ongoing":false,"x":440,"y":1140},{"id":"u5-5","n":28,"name":"5.5 Solar Panel Mounts","kind":"task","dur":3,"as":[{"n":"Noah M.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 5.5, work package 5 Robustness of Mechanical Structure. Excel dates 8 Mar – 10 Mar 2027 = 3 working days. Link from 5.3 inferred: this task starts the working day after that one ends. Check with the team.","nb":"","ongoing":false,"x":856,"y":1045},{"id":"u6-1","n":29,"name":"6.1 Lab Testing","kind":"task","dur":52,"as":[{"n":"Anuarita N.","u":50}],"cost":0,"pct":0,"notes":"Excel plan: WBS 6.1, work package 6 Lab and Field Testing. Excel dates 1 Jan – 15 Mar 2027 = 52 working days.","nb":"2027-01-18","ongoing":false,"x":24,"y":1275},{"id":"u6-2","n":30,"name":"6.2 Field Testing","kind":"task","dur":18,"as":[{"n":"Anuarita N.","u":100}],"cost":0,"pct":0,"notes":"Excel plan: WBS 6.2, work package 6 Lab and Field Testing. Excel dates 7 Mar – 31 Mar 2027 = 18 working days. Kept on its Excel start date with a not-before date.","nb":"2027-02-08","ongoing":false,"x":24,"y":1370}],"links":[{"id":"m4-2~u4-3","from":"m4-2","to":"u4-3"},{"id":"m5-3~u5-5","from":"m5-3","to":"u5-5"},{"id":"u2-1~u2-2","from":"u2-1","to":"u2-2"},{"id":"u2-2~u2-3","from":"u2-2","to":"u2-3"},{"id":"u2-2~u2-4","from":"u2-2","to":"u2-4"},{"id":"u3-1~u3-2-1","from":"u3-1","to":"u3-2-1"},{"id":"u3-2-1~m3-2","from":"u3-2-1","to":"m3-2"},{"id":"u3-3~u3-4","from":"u3-3","to":"u3-4"},{"id":"u4-1~u4-2-1","from":"u4-1","to":"u4-2-1"},{"id":"u4-2-1~u4-2-3","from":"u4-2-1","to":"u4-2-3"},{"id":"u4-2-2~m4-2","from":"u4-2-2","to":"m4-2"},{"id":"u4-2-3~u4-2-4","from":"u4-2-3","to":"u4-2-4"},{"id":"u4-2-4~m4-2","from":"u4-2-4","to":"m4-2"},{"id":"u5-2-1~m5-2","from":"u5-2-1","to":"m5-2"},{"id":"u5-3-1~u5-3-2","from":"u5-3-1","to":"u5-3-2"},{"id":"u5-3-2~m5-3","from":"u5-3-2","to":"m5-3"},{"id":"u2-5~u3-3","from":"u2-5","to":"u3-3"},{"id":"m3-2~u3-3","from":"m3-2","to":"u3-3"}],"resources":[{"id":"rmxqkycmc1kp2","name":"Mitchelle G.","rate":0,"off":[],"notes":""},{"id":"rmxra5ij1mk2f","name":"Jeremy K.","rate":0,"off":[],"notes":""},{"id":"rmxra6znbyt9k","name":"Wayne L.","rate":0,"off":[],"notes":""},{"id":"rmxrabi41z3mi","name":"Anuarita N.","rate":0,"off":[],"notes":""},{"id":"rmxrafi32isnl","name":"Calvin K.","rate":0,"off":[],"notes":""}],"sid":"wfa-phase1-supplied-plan"}</script>
 <script id="app">
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -935,8 +210,14 @@ const LSK=seed&&seed.sid?LS+':'+seed.sid:LS;
 const pane=$('#pane'),svg=$('#chart'),layer=$('#layer'),docv=$('#doc'),mb=$('#mb'),scrim=$('#scrim'),dlg=$('#dlg');
 let S,C={},db=null,dl=null,mode='local',loaded=false,ro=false,stErr='',stMsg='',view='schedule',zoom=1;
 let sel=new Set(),selLink=null,tool='ptr',lock=false,drag=null,pendingRemote=false,openM=null,onOK=null,dlgX={},lastFocus=null;
-const undo=[],redo=[],Q=[],fly=new Set(),remote={tasks:null,links:null,resources:null,meta:undefined};
-let busy=0;
+const undo=[],redo=[],Q=[],fly=new Set(),seq=new Map(),remote={tasks:null,links:null,resources:null,groups:null,meta:undefined};
+let busy=0,coolUntil=0;
+/* projects: one planner, several plans. db: projects/{pid} lists them, projects/{pid}/tasks etc. hold each plan */
+const COLLS=['tasks','links','resources','groups'],P=id=>'projects/'+id+'/';
+const okPid=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,59}$/.test(x),newPid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let pid=null,plist=[],remoteP=null,pFresh=false,unsubs=[],gen=0,store=null,placeholder=false,hotPid='';
+const seenP=new Set();
 
 /* ---------- dates & working-day calendar ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -958,7 +239,7 @@ const sid=x=>{x=String(x??'').replace(/[^A-Za-z0-9_.~:@+-]/g,'_').slice(0,60);re
 const newId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const num=(v,lo,hi)=>Math.min(hi,Math.max(lo,+v||0));
 function normMeta(m){m=m&&typeof m==='object'?m:{};return{name:String(m.name||'Untitled project').slice(0,120),start:pd(m.start)?m.start:ymd(today()),holidays:Array.isArray(m.holidays)?[...new Set(m.holidays.filter(pd))].sort().slice(0,400):[],cur:String(m.cur??'€').slice(0,4),hpd:Math.min(24,Math.max(1,+m.hpd||8)),sample:!!m.sample}}
-function normTask(t,i){const ms=t.kind==='ms',fin=v=>typeof v==='number'&&isFinite(v);return{id:t.id,n:fin(+t.n)&&+t.n>0?Math.round(+t.n):i+1,name:String(t.name??'').slice(0,200),kind:ms?'ms':'task',dur:ms?0:Math.round(num(t.dur,0,2000)),as:normAs(t),cost:num(t.cost,0,1e12),pct:Math.round(num(t.pct,0,100)),notes:String(t.notes??'').slice(0,2000),nb:pd(t.nb)?String(t.nb):'',ongoing:!ms&&!!t.ongoing,x:fin(t.x)?t.x:null,y:fin(t.y)?t.y:null}}
+function normTask(t,i){const ms=t.kind==='ms',fin=v=>typeof v==='number'&&isFinite(v);return{id:t.id,n:fin(+t.n)&&+t.n>0?Math.round(+t.n):i+1,name:String(t.name??'').slice(0,200),kind:ms?'ms':'task',dur:ms?0:Math.round(num(t.dur,0,2000)),as:normAs(t),cost:num(t.cost,0,1e12),pct:Math.round(num(t.pct,0,100)),notes:String(t.notes??'').slice(0,2000),nb:pd(t.nb)?String(t.nb):'',ongoing:!ms&&!!t.ongoing,parent:t.parent?sid(t.parent):'',x:fin(t.x)?t.x:null,y:fin(t.y)?t.y:null}}
 function normAs(t){const a=Array.isArray(t.as)?t.as:t.res?[{n:t.res,u:100}]:[],out=[],seen=new Set();
   for(const x of a){if(!x)continue;const n=String(x.n??'').trim().slice(0,60);if(!n||seen.has(n.toLowerCase()))continue;seen.add(n.toLowerCase());out.push({n,u:Math.round(num(x.u??100,1,1000))})}return out}
 function offLine(v){v=String(v||'').trim();let m=/^(\d{4}-\d{2}-\d{2})$/.exec(v);if(m)return pd(m[1])?m[1]:null;
@@ -968,15 +249,58 @@ function normRes(r){return{id:sid(r.id||newRid()),name:String(r.name??'').trim()
 function normAll(o){
   const tasks=[],ids=new Set();
   (Array.isArray(o.tasks)?o.tasks:[]).forEach((t,i)=>{if(!t||typeof t!=='object')return;const n=normTask({...t,id:sid(t.id||newId())},i);if(ids.has(n.id))n.id=newId();ids.add(n.id);tasks.push(n)});
-  const ns=new Set();let mx=tasks.reduce((m,t)=>Math.max(m,t.n),0);for(const t of tasks){if(ns.has(t.n))t.n=++mx;ns.add(t.n)}
   const links=[],pairs=new Set();
   for(const l of Array.isArray(o.links)?o.links:[]){if(!l)continue;const f=sid(l.from),to=sid(l.to),k=f+'~'+to;if(f===to||!ids.has(f)||!ids.has(to)||pairs.has(k))continue;pairs.add(k);links.push({id:k,from:f,to})}
   const resources=[],rn=new Set();
   for(const r of Array.isArray(o.resources)?o.resources:[]){if(!r||typeof r!=='object')continue;const x=normRes(r);if(!x.name||rn.has(x.name.toLowerCase()))continue;if(resources.some(y=>y.id===x.id))x.id=newRid();rn.add(x.name.toLowerCase());resources.push(x)}
-  return{meta:normMeta(o.meta),tasks,links,resources}}
+  const groups=[],gids=new Set();
+  for(const g of Array.isArray(o.groups)?o.groups:[]){if(!g||typeof g!=='object')continue;let id=sid(g.id||newId());if(gids.has(id)||ids.has(id))id=newId();gids.add(id);groups.push({id,n:Number.isFinite(+g.n)&&+g.n>0?Math.round(+g.n):0,name:String(g.name??'').slice(0,200),parent:g.parent?sid(g.parent):'',notes:String(g.notes??'').slice(0,2000)})}
+  const gm=new Map(groups.map(g=>[g.id,g]));
+  for(const g of groups)if(!gm.has(g.parent)||g.parent===g.id)g.parent='';
+  for(const g of groups){let q=g.parent,k=0;while(q&&k++<40){if(q===g.id){g.parent='';break}q=gm.has(q)?gm.get(q).parent:''}}
+  for(const t of tasks)if(!gm.has(t.parent))t.parent='';
+  const all=[...tasks,...groups],ns=new Set();let mx=all.reduce((m,x)=>Math.max(m,x.n||0),0);for(const x of all){if(!x.n||ns.has(x.n))x.n=++mx;ns.add(x.n)}
+  return{meta:normMeta(o.meta),tasks,links,resources,groups}}
+function tree(s){const gs=s.groups||[],gset=new Set(gs.map(g=>g.id)),ch=new Map(),add=(p,x)=>{const k=gset.has(p)?p:'';if(!ch.has(k))ch.set(k,[]);ch.get(k).push(x)};
+  gs.forEach(g=>add(g.parent,{it:g,g:true}));s.tasks.forEach(t=>add(t.parent,{it:t,g:false}));
+  const out=[],walk=(p,d,pre)=>{(ch.get(p)||[]).sort((a,b)=>a.it.n-b.it.n).forEach((x,i)=>{const w=pre?pre+'.'+(i+1):String(i+1);out.push({...x,depth:d,wbs:w});if(x.g&&d<30)walk(x.it.id,d+1,w)})};
+  walk('',0,'');return out}
+function lanes(s,r){
+  /* groups become blocks stacked top to bottom, each subgroup a block inside its parent */
+  const T=tree(s),kids=new Map(),rank=ranks(s);let md=0;
+  for(const x of T){const p=x.depth?x.it.parent:'';if(!kids.has(p))kids.set(p,[]);kids.get(p).push(x);if(x.g)md=Math.max(md,x.depth+1)}
+  const X0=24+12*md,nt=new Map(),cnt=id=>{if(nt.has(id))return nt.get(id);let n=0;for(const x of kids.get(id)||[])n+=x.g?cnt(x.it.id):1;nt.set(id,n);return n};
+  /* columns, shared by all groups: tasks in start order; a task lands right of every task linked to it;
+     inside its own group it stacks under the last column when it overlaps that column in time, else it starts a new column */
+  const R=id=>r[id]||{es:0,ef:0},pre=new Map(s.tasks.map(t=>[t.id,[]])),grp=new Map(),col=new Map(),last=new Map();
+  for(const l of s.links)if(pre.has(l.from)&&pre.has(l.to))pre.get(l.to).push(l.from);
+  for(const x of T)if(!x.g)grp.set(x.it.id,x.depth?x.it.parent:'');
+  const ord=[...s.tasks].sort((a,b)=>R(a.id).es-R(b.id).es||(rank.get(a.id)||0)-(rank.get(b.id)||0)||a.n-b.n),pos=new Map(ord.map((t,i)=>[t.id,i]));
+  for(const t of ord){const g=grp.get(t.id)??'',L=last.get(g),e=R(t.id);let c=0;for(const p of pre.get(t.id))if(col.has(p))c=Math.max(c,col.get(p)+1);
+    if(L&&L.c>=c&&e.es<L.minEf){col.set(t.id,L.c);L.minEf=Math.min(L.minEf,e.ef)}
+    else{const n=L?Math.max(c,L.c+1):c;col.set(t.id,n);last.set(g,{c:n,minEf:e.ef})}}
+  const band=(ts,y)=>{if(!ts.length)return null;const k=new Map();let rows=0;
+    for(const t of ts.sort((a,b)=>pos.get(a.id)-pos.get(b.id))){const c=col.get(t.id)||0,i=k.get(c)||0;k.set(c,i+1);rows=Math.max(rows,i+1);t.x=X0+CW*c;t.y=y+RH*i+(t.kind==='ms'?(BH-MH)/2:0)}
+    return y+RH*(rows-1)+BH+20};
+  /* how far each group's frame reaches left and right (12 px around its tasks and its subgroups' frames) */
+  const ext=new Map(),xe=id=>{if(ext.has(id))return ext.get(id);let a=1e9,b=-1e9;
+    for(const x of kids.get(id)||[]){if(x.g){if(!cnt(x.it.id))continue;const e=xe(x.it.id);a=Math.min(a,e[0]);b=Math.max(b,e[1])}else{const c=col.get(x.it.id)||0;a=Math.min(a,X0+CW*c);b=Math.max(b,X0+CW*c+BW)}}
+    const r=[a-12,b+12];ext.set(id,r);return r};
+  const clash=(e,p)=>e[0]<p[1]+8&&p[0]<e[1]+8;
+  /* a group's own tasks first, then each subgroup as high as it fits without meeting what is already placed above it;
+     returns the lowest edge used. A block's frame top is Y: 30 above its contents, 6 below, as renderSchedule draws it */
+  const fill=(id,top,root)=>{const items=kids.get(id)||[],own=items.filter(x=>!x.g).map(x=>x.it),placed=[];let bottom=null;
+    const b=band(own,root?top+30:top);
+    if(b!=null){let a=1e9,z=-1e9;for(const t of own){a=Math.min(a,t.x);z=Math.max(z,t.x+BW)}placed.push({e:[a,z],free:b+(root?40:18)});bottom=b}
+    for(const x of items){if(!x.g||!cnt(x.it.id))continue;const e=xe(x.it.id);let y=top;for(const p of placed)if(clash(e,p.e))y=Math.max(y,p.free);
+      const fb=block(x.it.id,y);placed.push({e,free:fb+(root?40:14)});bottom=Math.max(bottom==null?-1e9:bottom,fb)}
+    return bottom};
+  const block=(id,Y)=>{const b=fill(id,Y+30,false);return(b==null?Y+30:b)+6};
+  fill('',18,true);
+}
 function hasCycle(s){const ind=new Map(s.tasks.map(t=>[t.id,0]));for(const l of s.links)ind.set(l.to,ind.get(l.to)+1);const q=[...ind].filter(([,v])=>!v).map(([k])=>k);let n=0;while(q.length){const x=q.pop();n++;for(const l of s.links)if(l.from===x){ind.set(l.to,ind.get(l.to)-1);if(!ind.get(l.to))q.push(l.to)}}return n<s.tasks.length}
 function reach(links,from,to){const seen=new Set(),st=[from];while(st.length){const x=st.pop();if(x===to)return true;if(seen.has(x))continue;seen.add(x);for(const l of links)if(l.from===x)st.push(l.to)}return false}
-const nextN=s=>s.tasks.reduce((m,t)=>Math.max(m,t.n||0),0)+1;
+const nextN=s=>[...s.tasks,...(s.groups||[])].reduce((m,t)=>Math.max(m,t.n||0),0)+1;
 
 function sample(){
   const c=i=>24+CW*i,r=i=>30+RH*i,m=(BH-MH)/2;
@@ -987,11 +311,15 @@ function sample(){
   return normAll({meta:{name:'Drone build (sample)',start:'2027-01-04',holidays:[],cur:'€',sample:true},tasks,links,resources});
 }
 
-function arrange(s){
+function ranks(s){/* column of each task: the longest chain of links leading to it */
   const by=new Map(s.tasks.map(t=>[t.id,t])),pre=new Map(s.tasks.map(t=>[t.id,[]]));
   for(const l of s.links)if(by.has(l.from)&&pre.has(l.to))pre.get(l.to).push(l.from);
   const rank=new Map(),rk=(i,d)=>{if(rank.has(i))return rank.get(i);rank.set(i,0);let r=0;if(d<3000)for(const p of pre.get(i))r=Math.max(r,rk(p,d+1)+1);rank.set(i,r);return r};
-  s.tasks.forEach(t=>rk(t.id,0));
+  s.tasks.forEach(t=>rk(t.id,0));return rank}
+function arrange(s){
+  const by=new Map(s.tasks.map(t=>[t.id,t])),pre=new Map(s.tasks.map(t=>[t.id,[]]));
+  for(const l of s.links)if(by.has(l.from)&&pre.has(l.to))pre.get(l.to).push(l.from);
+  const rank=ranks(s);
   const cols=[];for(const t of [...s.tasks].sort((a,b)=>a.n-b.n)){const r=rank.get(t.id);(cols[r]=cols[r]||[]).push(t.id)}
   const row=new Map();
   cols.forEach((col,ci)=>{if(!col)return;
@@ -1012,7 +340,7 @@ function compute(){
   while(q.length){const id=q.shift();order.push(id);seen.add(id);for(const s of fs.get(id)){ind.set(s,ind.get(s)-1);if(!ind.get(s))q.push(s)}}
   T.forEach(t=>{if(!seen.has(t.id))order.push(t.id)});
   const r={};
-  for(const id of order){const t=byId.get(id),nb=t.nb?idxOf(pd(t.nb)):0;let es=0;for(const p of fp.get(id))if(r[p])es=Math.max(es,r[p].ef);r[id]={es:Math.max(es,nb),ef:Math.max(es,nb)+dC(t),held:nb>es}}
+  for(const id of order){const t=byId.get(id),nb=t.nb?idxOf(pd(t.nb))+(t.kind==='ms'?1:0):0;let es=0;for(const p of fp.get(id))if(r[p])es=Math.max(es,r[p].ef);r[id]={es:Math.max(es,nb),ef:Math.max(es,nb)+dC(t),held:nb>es}}
   let end=0,any=false;for(const t of T)if(!t.ongoing){any=true;end=Math.max(end,r[t.id].ef)}
   if(!any)for(const t of T)end=Math.max(end,r[t.id].es+t.dur);
   for(const t of T)if(t.ongoing)r[t.id].ef=Math.max(r[t.id].es,end);
@@ -1021,7 +349,11 @@ function compute(){
     let lf=end;for(const s of bs.get(id))lf=Math.min(lf,r[s].ls??end);x.lf=lf;x.ls=lf-dC(t);x.slack=x.ls-x.es;x.crit=x.slack===0}
   const rmap=new Map(S.resources.map(x=>[x.name.toLowerCase(),x])),used=new Set();for(const t of T)for(const a of t.as)if(!rmap.has(a.n.toLowerCase()))used.add(a.n);
   const rnames=[...S.resources.map(x=>x.name),...used].sort((a,b)=>a.localeCompare(b));
-  C={r,end,pre,suc,byId,links,order,rmap,rnames};
+  const gby=new Map(S.groups.map(g=>[g.id,g])),gs=new Map(S.groups.map(g=>[g.id,{es:Infinity,ef:-Infinity,tasks:[]}]));
+  for(const t of T){let p=t.parent,k=0;while(p&&gs.has(p)&&k++<40){const x=gs.get(p);x.es=Math.min(x.es,r[t.id].es);x.ef=Math.max(x.ef,r[t.id].ef);x.tasks.push(t);p=gby.get(p).parent}}
+  const tr=tree(S);
+  C={r,end,pre,suc,byId,links,order,rmap,rnames,gs,gby,tree:tr,wbs:new Map(tr.map(x=>[x.it.id,x.wbs]))};
+  for(const x of gs.values())if(x.tasks.length){x.d0=new Date(Math.min(...x.tasks.map(t=>+(dur(t)?tStart(t):msDate(t)))));x.d1=new Date(Math.max(...x.tasks.map(t=>+tEnd(t))))}
 }
 const tStart=t=>wd(C.r[t.id].es);
 const msDate=t=>{const e=C.r[t.id].es;return e>0?wd(e-1):wd(0)};
@@ -1039,6 +371,20 @@ function parseAs(v){return canon(normAs({as:String(v).split(/[,;]/).map(x=>x.tri
 function ensureRes(s,as){for(const a of as)if(!s.resources.some(r=>r.name.toLowerCase()===a.n.toLowerCase()))s.resources.push({id:newRid(),name:a.n,rate:0,off:[],notes:''})}
 function offSet(r){const o=new Set();if(!r)return o;for(const l of r.off){const [a,b]=l.split(' to ');let d=pd(a),g=0;const e=pd(b||a);while(d<=e&&g++<400){o.add(ymd(d));d=addD(d,1)}}return o}
 function clashes(n){const off=offSet(resOf(n)),out=new Set();if(!off.size)return[];for(const t of S.tasks){if(!dur(t)||!t.as.some(a=>a.n===n))continue;const r=C.r[t.id];for(let d=r.es;d<r.ef;d++){const k=ymd(wd(d));if(off.has(k))out.add(k)}}return[...out].sort()}
+let collapsed=new Set();
+/* every group's dotted frame: around its own tasks and its subgroups' frames, with room for its name on top */
+function gFrames(){const out=new Map(),kids=new Map();
+  for(const x of C.tree){const p=x.depth?x.it.parent:'';if(!kids.has(p))kids.set(p,[]);kids.get(p).push(x)}
+  const box=id=>{if(out.has(id))return out.get(id);out.set(id,null);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    for(const x of kids.get(id)||[]){const t=x.it,b=x.g?box(t.id):[t.x,t.y,t.x+BW,t.y+hgt(t)+20];if(b){x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])}}
+    const r=x1<x0?null:[x0-12,y0-30,x1+12,y1+6];out.set(id,r);return r};
+  for(const x of C.tree)if(x.g)box(x.it.id);return out}
+const gTasks=id=>(C.gs.get(id)||{tasks:[]}).tasks;
+const gCost=id=>gTasks(id).reduce((a,t)=>a+tcost(t),0);
+const gPct=id=>{const ts=gTasks(id);let w=0,v=0;for(const t of ts){w+=dur(t);v+=dur(t)*t.pct}return w?Math.round(v/w):ts.length?Math.round(ts.reduce((a,t)=>a+t.pct,0)/ts.length):0};
+const isIn=(gid,of)=>{let q=gid,k=0;while(q&&k++<40){if(q===of)return true;q=(C.gby.get(q)||{}).parent}return false};
+function visible(){const out=[];let hide=Infinity;for(const x of C.tree){if(x.depth>hide)continue;hide=Infinity;out.push(x);if(x.g&&collapsed.has(x.it.id))hide=x.depth}return out}
+function gOptions(cur,exclude){return '<option value="">(no group)</option>'+C.tree.filter(x=>x.g&&!(exclude&&isIn(x.it.id,exclude))).map(x=>`<option value="${esc(x.it.id)}"${x.it.id===cur?' selected':''}>${'\u00a0\u00a0'.repeat(x.depth)}${esc(x.wbs+' '+(x.it.name||'(group)'))}</option>`).join('')}
 const critLink=l=>{const a=C.r[l.from],b=C.r[l.to];return a.crit&&b.crit&&a.ef===b.es};
 
 /* ---------- schedule chart ---------- */
@@ -1054,13 +400,15 @@ function renderSchedule(){
   let W=Math.max(720,(pane.clientWidth-2)/zoom),H=Math.max(440,(pane.clientHeight-2)/zoom);for(const t of S.tasks){W=Math.max(W,t.x+BW+70);H=Math.max(H,t.y+BH+70)}
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.width=W*zoom+'px';svg.style.height=H*zoom+'px';
   let s='';
+  if(S.groups.length){const fr=gFrames();for(const x of C.tree){if(!x.g)continue;const b=fr.get(x.it.id);if(!b)continue;const [x0,y0,x1,y1]=b;
+    s+=`<rect class="gf" x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/><text class="gl" x="${x0+8}" y="${y0+18}">${esc(fit(x.wbs+' '+(x.it.name||'(group)'),true,Math.max(120,x1-x0-16)))}</text>`}}
   for(const l of C.links){const [x1,y1,x2,y2]=ends(C.byId.get(l.from),C.byId.get(l.to)),cr=critLink(l);
     s+=`<g class="lk${cr?' cr':''}${selLink===l.id?' on':''}" data-link="${esc(l.id)}"><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#${cr?'ab':'an'})"/></g>`}
   for(const t of S.tasks){const r=C.r[t.id],ms=t.kind==='ms',h=hgt(t),cr=r.crit,on=sel.has(t.id),nm=fit(t.name||'(untitled)',cr,BW-16);
     const inner=ms?`<text x="${BW/2}" y="20" text-anchor="middle" class="nm">${esc(nm)}</text><text x="${BW/2}" y="38" text-anchor="middle">${esc(fD(msDate(t)))}</text>`
       :`<text x="9" y="20" class="nm">${esc(nm)}</text><text x="9" y="39">${esc(fit((t.ongoing?'ongoing':dur(t)+' d')+(t.as.length?' · '+t.as.map(a=>a.n).join(', '):''),false,BW-18))}</text><text x="9" y="58">${esc(dur(t)?fD(tStart(t))+' – '+fD(tEnd(t)):fD(msDate(t)))}</text>`+(t.pct?`<rect x="1.5" y="${h-6}" width="${(BW-3)*t.pct/100}" height="4.5" fill="url(#dith)"/>`:'');
     s+=`<g class="bx${cr?' cr':''}${t.ongoing?' og':''}${on?' on':''}" data-id="${esc(t.id)}" transform="translate(${t.x} ${t.y})"><rect class="fr" width="${BW}" height="${h}" rx="${ms?14:0}"/>${inner}${t.nb&&!ms?`<path class="ink" d="M${BW-13} 0H${BW}V13z"><title>Not before ${esc(fD(pd(t.nb)))}</title></path>`:''}${r.slack>0?`<text class="sl" x="${BW/2}" y="${h+16}" text-anchor="middle">${r.slack} d slack</text>`:''}${on?handles(h):''}</g>`}
-  if(!S.tasks.length)s=`<text class="hint" x="40" y="70">Empty project. Pick the Task tool on the left and click here,</text><text class="hint" x="40" y="94">or choose File ▸ Open sample project.</text>`;
+  if(!S.tasks.length)s=placeholder?`<text class="hint" x="40" y="70">Opening the project…</text>`:`<text class="hint" x="40" y="70">Empty project. Pick the Task tool on the left and click here,</text><text class="hint" x="40" y="94">or choose File ▸ Open to bring in a plan.</text>`;
   layer.innerHTML=s;
 }
 
@@ -1070,9 +418,13 @@ function scale(N,dw){let hd='',wk='',pk='',lx=-99;for(let i=0;i<N;i++){const d=w
 const dayW=()=>Math.max(6,Math.round(18*zoom));
 function renderTimeline(){
   if(!S.tasks.length){docv.innerHTML='<p class="empty">No tasks yet. Add some on the schedule chart or in Task Entry.</p>';return}
-  const dw=dayW(),N=C.end+5,W=N*dw,{hd,wk}=scale(N,dw),rows=[...S.tasks].sort((a,b)=>C.r[a.id].es-C.r[b.id].es||a.n-b.n);
-  const body=rows.map(t=>{const r=C.r[t.id],x=r.es*dw,w=dur(t)*dw,ms=!dur(t),sl=r.slack>0?r.slack*dw:0,info=[t.ongoing?'ongoing':'',asText(t),t.pct?t.pct+'% done':''].filter(Boolean).join(' · ');
-    return `<div class="r${r.crit?' c':''}${sel.has(t.id)?' on':''}" data-id="${esc(t.id)}"><div class="nc">${esc(t.name||'(untitled)')}</div><div class="gr" style="width:${W}px">${ms?`<i class="dia" style="left:${Math.max(x,8)-7}px"></i>`:`<i class="bar${r.crit?' c':''}${t.ongoing?' og':''}" style="left:${x}px;width:${w}px"></i>`}${sl?`<i class="slk" style="left:${r.ef*dw}px;width:${sl}px"></i>`:''}${info?`<span class="lab" style="left:${x+w+sl+(ms?12:6)}px">${esc(info)}</span>`:''}</div></div>`}).join('');
+  const dw=dayW(),N=C.end+5,W=N*dw,{hd,wk}=scale(N,dw),grp=S.groups.length>0;
+  const items=grp?visible():[...S.tasks].sort((a,b)=>C.r[a.id].es-C.r[b.id].es||a.n-b.n).map(t=>({it:t,g:false,depth:0}));
+  const body=items.map(x=>{
+    if(x.g){const g=x.it,q=C.gs.get(g.id),has=isFinite(q.es),open=!collapsed.has(g.id);
+      return `<div class="r g" data-gid="${esc(g.id)}"><div class="nc" style="padding-left:${6+x.depth*16}px"><button class="tg" data-tog="${esc(g.id)}" aria-expanded="${open}" aria-label="${open?'Collapse':'Expand'} group">${open?'▾':'▸'}</button>${esc(g.name||'(group)')}</div><div class="gr" style="width:${W}px">${has?`<i class="sb" style="left:${q.es*dw}px;width:${Math.max(4,(q.ef-q.es)*dw)}px"></i>`:''}</div></div>`}
+    const t=x.it,r=C.r[t.id],xx=r.es*dw,w=dur(t)*dw,ms=!dur(t),sl=r.slack>0?r.slack*dw:0,info=[t.ongoing?'ongoing':'',asText(t),t.pct?t.pct+'% done':''].filter(Boolean).join(' · ');
+    return `<div class="r${r.crit?' c':''}${sel.has(t.id)?' on':''}" data-id="${esc(t.id)}"><div class="nc"${grp?` style="padding-left:${24+x.depth*16}px"`:''}>${esc(t.name||'(untitled)')}</div><div class="gr" style="width:${W}px">${ms?`<i class="dia" style="left:${Math.max(xx,8)-7}px"></i>`:`<i class="bar${r.crit?' c':''}${t.ongoing?' og':''}" style="left:${xx}px;width:${w}px"></i>`}${sl?`<i class="slk" style="left:${r.ef*dw}px;width:${sl}px"></i>`:''}${info?`<span class="lab" style="left:${xx+w+sl+(ms?12:6)}px">${esc(info)}</span>`:''}</div></div>`}).join('');
   docv.innerHTML=`<div class="tl"><div class="hd"><div class="nc">Task</div><div class="gr" style="width:${W}px">${hd}</div></div><div class="bd">${wk}${body}</div></div>`;
 }
 function renderRes(){
@@ -1164,22 +516,40 @@ function resDlg(key){
 
 /* ---------- task entry (patched in place so typing is never interrupted) ---------- */
 function renderEntry(){
-  const rows=[...S.tasks].sort((a,b)=>a.n-b.n),key=rows.map(t=>t.id).join();
+  const grp=S.groups.length>0,items=visible(),key=items.map(x=>(x.g?'g':'t')+x.it.id+':'+x.depth).join()+'|'+S.groups.map(g=>g.id+'/'+g.name+'/'+g.parent).join();
   let tb=docv.querySelector('.et tbody');
   if(!tb||tb.dataset.k!==key){
-    docv.innerHTML=`<table class="et"><thead><tr><th>#</th><th>Task</th><th>Days</th><th>Resources</th><th>Fixed cost</th><th>Total cost</th><th>% done</th><th>After #</th><th>Not before</th><th>Start</th><th>Finish</th><th>Slack</th><th><span hidden>Delete</span></th></tr></thead><tbody>${rows.map(t=>`<tr data-id="${esc(t.id)}"><td data-c="n"></td><td class="w1"><input data-f="name" aria-label="Task name" maxlength="200"></td><td class="w2"><input data-f="dur" type="number" min="0" max="2000" step="1" inputmode="numeric" aria-label="Duration in working days"></td><td class="w6"><input data-f="as" aria-label="Resources, for example Noah M., Calvin K. 50%" placeholder="—"></td><td class="w4"><input data-f="cost" type="number" min="0" step="any" inputmode="decimal" aria-label="Fixed cost"></td><td data-c="tc"></td><td class="w2"><input data-f="pct" type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="Percent done"></td><td class="w4"><input data-f="pre" aria-label="Comes after task numbers" placeholder="—"></td><td class="w5"><input data-f="nb" type="date" aria-label="Not before date"></td><td data-c="es"></td><td data-c="ef"></td><td data-c="sl"></td><td><button class="x" data-del aria-label="Delete task" title="Delete task">×</button></td></tr>`).join('')}</tbody></table><button class="btn add" data-act="newtask">Add task</button>`;
+    const trT=(t,d)=>`<tr data-id="${esc(t.id)}"><td data-c="n"></td><td class="w1"${grp?` style="padding-left:${26+d*16}px"`:''}><input data-f="name" aria-label="Task name" maxlength="200"></td>${grp?`<td class="w7"><select data-f="parent" aria-label="Group">${gOptions(t.parent)}</select></td>`:''}<td class="w2"><input data-f="dur" type="number" min="0" max="2000" step="1" inputmode="numeric" aria-label="Duration in working days"></td><td class="w6"><input data-f="as" aria-label="Resources, for example Noah M., Calvin K. 50%" placeholder="—"></td><td class="w4"><input data-f="cost" type="number" min="0" step="any" inputmode="decimal" aria-label="Fixed cost"></td><td data-c="tc"></td><td class="w2"><input data-f="pct" type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="Percent done"></td><td class="w4"><input data-f="pre" aria-label="Comes after task numbers" placeholder="—"></td><td class="w5"><input data-f="nb" type="date" aria-label="Not before date"></td><td data-c="es"></td><td data-c="ef"></td><td data-c="sl"></td><td><button class="x" data-del aria-label="Delete task" title="Delete task">×</button></td></tr>`;
+    const trG=(g,d)=>`<tr class="grow" data-gid="${esc(g.id)}"><td data-c="n"></td><td class="w1" style="padding-left:${6+d*16}px"><span class="gn"><button class="tg" data-tog="${esc(g.id)}" aria-label="Collapse or expand group"></button><input data-gf="name" aria-label="Group name" maxlength="200"></span></td><td class="w7"><select data-gf="parent" aria-label="Inside group">${gOptions(g.parent,g.id)}</select></td><td data-c="d"></td><td></td><td></td><td data-c="tc"></td><td data-c="p"></td><td></td><td></td><td data-c="es"></td><td data-c="ef"></td><td></td><td><button class="x" data-gdel aria-label="Delete group" title="Delete group (its tasks stay)">×</button></td></tr>`;
+    docv.innerHTML=`<table class="et"><thead><tr><th>#</th><th>Task</th>${grp?'<th>Group</th>':''}<th>Days</th><th>Resources</th><th>Fixed cost</th><th>Total cost</th><th>% done</th><th>After #</th><th>Not before</th><th>Start</th><th>Finish</th><th>Slack</th><th><span hidden>Delete</span></th></tr></thead><tbody>${items.map(x=>x.g?trG(x.it,x.depth):trT(x.it,x.depth)).join('')}</tbody></table><button class="btn add" data-act="newtask">Add task</button><button class="btn add" data-act="newgroup">Add group</button>`;
     tb=docv.querySelector('.et tbody');tb.dataset.k=key}
-  for(const tr of tb.rows){const t=C.byId.get(tr.dataset.id);if(!t)continue;const r=C.r[t.id];tr.classList.toggle('c',r.crit);
-    const set=(f,v)=>{const i=tr.querySelector(`[data-f="${f}"]`);if(i!==document.activeElement&&i.value!==String(v))i.value=v};
-    set('name',t.name);set('dur',dur(t));set('as',asText(t));set('cost',t.cost||'');set('pct',t.pct||'');set('pre',C.pre.get(t.id).map(i=>C.byId.get(i).n).sort((a,b)=>a-b).join(', '));set('nb',t.nb);
+  for(const tr of tb.rows){
+    const c=(k,v)=>{const el=tr.querySelector(`[data-c="${k}"]`);if(el&&el.textContent!==v)el.textContent=v};
+    if(tr.dataset.gid){const g=C.gby.get(tr.dataset.gid);if(!g)continue;const q=C.gs.get(g.id),has=isFinite(q.es),open=!collapsed.has(g.id);
+      const i=tr.querySelector('[data-gf=name]');if(i!==document.activeElement&&i.value!==g.name)i.value=g.name;
+      const sl=tr.querySelector('[data-gf=parent]');if(sl!==document.activeElement&&sl.value!==g.parent)sl.value=g.parent;
+      const b=tr.querySelector('[data-tog]'),bt=open?'▾':'▸';if(b.textContent!==bt)b.textContent=bt;b.setAttribute('aria-expanded',String(open));
+      const gc=gCost(g.id);c('n',String(g.n));c('d',has?(q.ef-q.es)+' d':'–');c('tc',gc?money(gc):'–');c('p',has?gPct(g.id)+'%':'');c('es',has?fD(q.d0):'');c('ef',has?fD(q.d1):'');continue}
+    const t=C.byId.get(tr.dataset.id);if(!t)continue;const r=C.r[t.id];tr.classList.toggle('c',r.crit);
+    const set=(f,v)=>{const i=tr.querySelector(`[data-f="${f}"]`);if(i&&i!==document.activeElement&&i.value!==String(v))i.value=v};
+    set('name',t.name);set('dur',dur(t));set('as',asText(t));set('cost',t.cost||'');set('pct',t.pct||'');set('pre',C.pre.get(t.id).map(i=>C.byId.get(i).n).sort((a,b)=>a-b).join(', '));set('nb',t.nb);if(grp)set('parent',t.parent);
     tr.querySelector('[data-f=dur]').disabled=t.kind==='ms'||t.ongoing;
-    const c=(k,v)=>{const el=tr.querySelector(`[data-c="${k}"]`);if(el.textContent!==v)el.textContent=v};
     c('n',(t.kind==='ms'?'◆ ':'')+t.n);c('tc',tcost(t)?money(tcost(t)):'–');c('es',fD(dur(t)?tStart(t):msDate(t)));c('ef',fD(tEnd(t)));c('sl',t.ongoing?'ongoing':r.crit?'critical':r.slack+' d')}
 }
+function setGrp(gid,f,v){const g=C.gby.get(gid);if(!g)return;let val=String(v);
+  if(f==='name'){val=val.trim().slice(0,200);if(!val){render();return}}else if(f==='parent')val=C.gby.has(val)&&!isIn(val,gid)?val:'';else return;
+  if(g[f]===val)return;apply(s=>{const x=s.groups.find(k=>k.id===gid);if(x)x[f]=val})}
+function delGroup(gid){const g=C.gby.get(gid);if(!g)return;const n=gTasks(gid).length;
+  confirmDlg(`Delete the group “${g.name}”? Its ${n} task${n===1?'':'s'}, and any groups inside it, stay and move up one level. Edit ▸ Undo brings it back.`,'Delete',()=>apply(s=>{for(const t of s.tasks)if(t.parent===gid)t.parent=g.parent;for(const x of s.groups)if(x.parent===gid)x.parent=g.parent;s.groups=s.groups.filter(x=>x.id!==gid)}))}
+const focusG=id=>{const i=docv.querySelector(`tr[data-gid="${id}"] [data-gf=name]`);if(i){i.focus();i.select()}};
+function newGroup(){const id='g'+newId().slice(1),one=sel.size===1?C.byId.get([...sel][0]):null;
+  if(!apply(s=>{s.groups.push({id,n:nextN(s),name:'New group',parent:one?one.parent:'',notes:''})}))return;
+  if(view!=='entry'){location.hash='#entry';setTimeout(()=>focusG(id),60)}else focusG(id)}
 function setField(id,f,v){
   const t=C.byId.get(id);if(!t)return;
+  if(f==='parent'){const v2=C.gby.has(v)?v:'';if(t.parent===v2)return;apply(s=>{const x=s.tasks.find(k=>k.id===id);if(x)x.parent=v2});return}
   if(f==='pre'){const ns=String(v).split(/[\s,;]+/).filter(Boolean).map(Number),from=[];
-    for(const n of ns){const x=S.tasks.find(k=>k.n===n);if(!x||x.id===id){msg(x?'A task can’t come after itself.':`There is no task number ${n}.`);render();return}from.push(x.id)}
+    for(const n of ns){const x=S.tasks.find(k=>k.n===n);if(!x||x.id===id){msg(x?'A task can’t come after itself.':S.groups.some(g=>g.n===n)?`#${n} is a group. Link to a task inside it instead.`:`There is no task number ${n}.`);render();return}from.push(x.id)}
     const links=clone(S.links.filter(l=>l.to!==id));
     for(const a of from){if(reach(links,id,a)){msg(`“${C.byId.get(a).name}” already depends on “${t.name}”, so it can’t also come before it.`);render();return}if(!links.some(l=>l.from===a))links.push({id:a+'~'+id,from:a,to:id})}
     if(JSON.stringify(links.map(l=>l.id).sort())===JSON.stringify(S.links.map(l=>l.id).sort()))return;
@@ -1192,7 +562,7 @@ function setField(id,f,v){
 
 /* ---------- rendering shell ---------- */
 function footer(){
-  if(!S.tasks.length){$('#ft').innerHTML='<span>Empty project</span>';return}
+  if(!S.tasks.length){$('#ft').innerHTML=placeholder?'<span>Opening…</span>':'<span>Empty project</span>';return}
   const cr=S.tasks.filter(t=>C.r[t.id].crit&&t.kind!=='ms').length,cost=S.tasks.reduce((a,t)=>a+tcost(t),0),fin=C.end>0?wd(C.end-1):wd(0);
   $('#ft').innerHTML=`<span>Start <b>${esc(fL(wd(0)))}</b></span><span>Finish <b>${esc(fL(fin))}</b></span><span>${C.end} working days</span><span>${cr} critical task${cr===1?'':'s'}</span>${cost?`<span>Cost ${esc(money(cost))}</span>`:''}${S.meta.sample?'<span class="smp">Sample project</span>':''}`;
 }
@@ -1200,13 +570,13 @@ function syncPal(){for(const b of document.querySelectorAll('#pal button')){b.se
 function render(){
   const sch=view==='schedule';
   $('#pal').hidden=!sch;svg.style.display=sch?'block':'none';docv.hidden=sch;
-  $('#wt').textContent=S.meta.name+' — '+VIEWS[view];
+  $('#wt').textContent=(placeholder?'Opening…':S.meta.name)+' — '+VIEWS[view];
   if(sch)renderSchedule();else if(view==='timeline')renderTimeline();else if(view==='entry')renderEntry();else if(view==='resource-entry')renderResEntry();else if(view==='resources')renderRes();else renderCash();
   footer();syncPal();
 }
 function cleanSel(){sel=new Set([...sel].filter(i=>C.byId.has(i)));if(selLink&&!C.links.some(l=>l.id===selLink))selLink=null}
 function status(){
-  let s=mode==='connecting'?'Opening…':mode==='local'?'Saved in this browser only':stErr||(Q.length||busy?'Saving…':loaded?'All changes saved':'Loading…');
+  let s=mode==='connecting'?'Opening…':mode==='local'?'Saved in this browser only':stErr||(Q.length||busy?(Q.length+busy>12?'Saving… '+(Q.length+busy)+' left':'Saving…'):loaded?'All changes saved':'Loading…');
   $('#st').textContent=stMsg||s}
 function flash(m){stMsg=m;status();setTimeout(()=>{stMsg='';status()},2200)}
 
@@ -1218,61 +588,135 @@ function apply(fn){if(!editable())return false;const prev=clone(S);fn(S);undo.pu
 function doUndo(){if(!undo.length||!editable())return;const cur=clone(S);redo.push(cur);S=undo.pop();after(cur)}
 function doRedo(){if(!redo.length||!editable())return;const cur=clone(S);undo.push(cur);S=redo.pop();after(cur)}
 function persist(prev,next){
-  if(mode!=='db'){try{localStorage.setItem(LSK,JSON.stringify(next))}catch{}status();return}
-  for(const c of ['tasks','links','resources']){const a=new Map((prev[c]||[]).map(o=>[o.id,o])),b=new Map((next[c]||[]).map(o=>[o.id,o]));
-    for(const [id,o] of b){const p=a.get(id);if(!p||JSON.stringify(p)!==JSON.stringify(o))enq(c+'/'+id,'set',clone(o))}
-    for(const id of a.keys())if(!b.has(id))enq(c+'/'+id,'del')}
-  if(!remote.meta||JSON.stringify(prev.meta)!==JSON.stringify(next.meta))enq('meta/project','set',clone(next.meta));
+  if(mode!=='db'){saveLocal(next);status();return}
+  const pre=P(pid);
+  for(const c of COLLS){const a=new Map((prev[c]||[]).map(o=>[o.id,o])),b=new Map((next[c]||[]).map(o=>[o.id,o]));
+    for(const [id,o] of b){const p=a.get(id);if(!p||JSON.stringify(p)!==JSON.stringify(o))enq(pre+c+'/'+id,'set',clone(o))}
+    for(const id of a.keys())if(!b.has(id))enq(pre+c+'/'+id,'del')}
+  if(!remote.meta||JSON.stringify(prev.meta)!==JSON.stringify(next.meta))enq(pre+'meta/project','set',clone(next.meta));
+  const it=plist.find(p=>p.id===pid);if(!it||it.name!==next.meta.name)regP(pid,next.meta.name,it?it.order:nextOrder());
   status()}
-function enq(path,op,body){const o={path,op,body},i=Q.findIndex(x=>x.path===path);if(i>=0)Q[i]=o;else Q.push(o);pump()}
+const nextOrder=()=>plist.reduce((m,p)=>Math.max(m,p.order),0)+1;
+function regP(id,name,order){enq('projects/'+id,'set',{name,order});plistBuild()}
+function enq(path,op,body){const k=(seq.get(path)||0)+1;seq.set(path,k);const o={path,op,body,k},i=Q.findIndex(x=>x.path===path);if(i>=0)Q[i]=o;else Q.push(o);pump()}
 function pump(){
+  const wait=coolUntil-Date.now();if(wait>0){setTimeout(pump,wait+20);status();return}
   while(busy<4){const i=Q.findIndex(o=>!fly.has(o.path));if(i<0)break;const o=Q.splice(i,1)[0];busy++;fly.add(o.path);let p;
     try{const ref=db.doc(o.path);p=o.op==='del'?ref.delete():ref.set(o.body)}catch(e){p=Promise.reject({code:'invalid_argument'})}
     p.then(()=>{if(stErr&&!ro&&loaded)stErr=''},e=>wfail(o,e)).finally(()=>{busy--;fly.delete(o.path);pump();status()})}
   status()}
-function wfail(o,e){const c=e&&e.code;
-  if((c==='unavailable'||c==='resource_exhausted'||!c)&&!o.retry){setTimeout(()=>{if(!Q.some(x=>x.path===o.path))Q.push({...o,retry:1});pump()},800+Math.random()*1500);return}
+function wfail(o,e){const c=e&&e.code,n=o.retry||0;
+  if((c==='unavailable'||c==='resource_exhausted'||!c)&&n<6){const d=Math.min(20000,(700+Math.random()*900)*2**n);if(c==='resource_exhausted')coolUntil=Math.max(coolUntil,Date.now()+d);
+    setTimeout(()=>{if(seq.get(o.path)===o.k&&!Q.some(x=>x.path===o.path))Q.push({...o,retry:n+1});pump()},d);return}
   if(c==='invalid_argument'||c==='not_granted'){ro=true;stErr='View only: changes not saved';Q.length=0;rebuild();compute();cleanSel();render()}
   else stErr=c==='quota_exceeded'?'Storage full: remove some tasks':'Some changes weren’t saved';
   status()}
+function blankPlan(name){return normAll({meta:{name:name||'Untitled project',start:ymd(today())},tasks:[],links:[],resources:[],groups:[]})}
 function rebuild(){
   if(!remote.tasks||!remote.links)return;
-  const tm=new Map(remote.tasks),lm=new Map(remote.links),rm=new Map(remote.resources||[]);let meta=remote.meta;
-  for(const o of Q){const [c,id]=o.path.split('/'),m=c==='tasks'?tm:c==='links'?lm:c==='resources'?rm:null;if(m){if(o.op==='del')m.delete(id);else m.set(id,o.body)}else if(o.op==='set')meta=o.body}
-  S=normAll({meta,tasks:[...tm.values()],links:[...lm.values()],resources:[...rm.values()]});
+  const pre=P(pid),tm=new Map(remote.tasks),lm=new Map(remote.links),rm=new Map(remote.resources||[]),gm=new Map(remote.groups||[]);let meta=remote.meta||{name:(plist.find(p=>p.id===pid)||{}).name};
+  for(const o of Q){if(!o.path.startsWith(pre))continue;const [c,id]=o.path.slice(pre.length).split('/'),m=c==='tasks'?tm:c==='links'?lm:c==='resources'?rm:c==='groups'?gm:null;if(m){if(o.op==='del')m.delete(id);else m.set(id,o.body)}else if(o.op==='set')meta=o.body}
+  S=normAll({meta,tasks:[...tm.values()],links:[...lm.values()],resources:[...rm.values()],groups:[...gm.values()]});placeholder=false;
   if(S.tasks.some(t=>t.x==null))arrange(S);
 }
+function plistBuild(){
+  let arr;
+  if(mode==='db'){const m=new Map(remoteP||[]);for(const o of Q){const x=o.path.split('/');if(x.length===2&&x[0]==='projects'){if(o.op==='del')m.delete(x[1]);else m.set(x[1],{...o.body,id:x[1]})}}arr=[...m.values()]}
+  else arr=store?store.projects:[];
+  plist=arr.filter(p=>p&&okPid(p.id)).map(p=>({id:p.id,name:String(p.name||'Untitled project').slice(0,120),order:+p.order||0})).sort((a,b)=>a.order-b.order||a.name.localeCompare(b.name));
+}
+/* local mode (stand-alone page, or no shared storage): every project in one localStorage entry */
+function toStore(o){
+  if(!o||typeof o!=='object')return null;
+  if(o.plans&&typeof o.plans==='object'&&Array.isArray(o.projects)){
+    const projects=o.projects.filter(p=>p&&okPid(p.id)&&o.plans[p.id]&&Array.isArray(o.plans[p.id].tasks)).map((p,i)=>({id:p.id,name:String((o.plans[p.id].meta||{}).name||p.name||'Untitled project').slice(0,120),order:+p.order||i+1}));
+    if(!projects.length)return null;const plans={};for(const p of projects)plans[p.id]=o.plans[p.id];
+    return{cur:String(o.cur||''),projects,plans}}
+  if(Array.isArray(o.tasks)){const n=normAll(o);return{cur:'p1',projects:[{id:'p1',name:n.meta.name,order:1}],plans:{p1:o}}}
+  return null}
+function saveStore(){try{localStorage.setItem(LSK,JSON.stringify({format:'plan90',version:2,cur:store.cur,projects:store.projects,plans:store.plans}))}catch{}}
+function saveLocal(next){if(!store)return;store.plans[pid]=next;const it=store.projects.find(p=>p.id===pid);if(it)it.name=next.meta.name;else store.projects.push({id:pid,name:next.meta.name,order:nextOrder()});store.cur=pid;saveStore();plistBuild()}
+function initLocal(){
+  mode='local';let o=null;try{o=JSON.parse(localStorage.getItem(LSK)||'null')}catch{}
+  store=toStore(o)||toStore(seed)||toStore(sample());plistBuild();
+  openProject(plist.some(p=>p.id===store.cur)?store.cur:plist[0].id);
+}
 async function connect(){
-  const cl=window.claude;if(!cl||!cl.use){mode='local';status();return}
+  const cl=window.claude;if(!cl||!cl.use){initLocal();return}
   mode='connecting';status();
   Promise.resolve(cl.use('downloads')).then(d=>{dl=d},()=>{});
   let d=null;try{d=await cl.use('db')}catch{}
-  if(!d){mode='local';status();return}
+  if(!d){initLocal();return}
   db=d;mode='db';status();
-  const seen={tasks:0,links:0,resources:0,meta:0},fresh={tasks:0,links:0,resources:0,meta:0},all=o=>o.tasks&&o.links&&o.resources&&o.meta;
-  const show=()=>{if(drag)pendingRemote=true;else{rebuild();compute();cleanSel();render()}};
-  const timer=setTimeout(()=>{if(loaded)return;stErr='Saved plan can’t be reached yet';if(all(seen))show();status()},10000);
-  const on=(k,snap)=>{
+  const pt=setTimeout(()=>{if(!pid){stErr='Saved plans can’t be reached yet';status()}},10000);
+  db.collection('projects').onSnapshot(snap=>{
+    remoteP=new Map(snap.docs.map(x=>[x.id,{...x.data(),id:x.id}]));
+    if(!snap.metadata.fromCache){pFresh=true;for(const k of remoteP.keys())seenP.add(k)}
+    plistBuild();
+    if(!pid){
+      if(!remoteP.size&&!pFresh)return;
+      clearTimeout(pt);if(stErr==='Saved plans can’t be reached yet')stErr='';
+      const want=[hotPid,lsGet('plan90.cur')].find(x=>x&&plist.some(p=>p.id===x));
+      if(want||plist[0])openProject(want||plist[0].id);else openProject(newPid(),blankPlan());
+    }else if(pFresh&&seenP.has(pid)&&!plist.some(p=>p.id===pid)){
+      const nx=plist[0];closeDlg();openProject(nx?nx.id:newPid(),nx?null:blankPlan());flash('That project was deleted');
+    }
+    status()},
+    e=>{clearTimeout(pt);stErr=e&&e.code==='revoked'?'Connection to the saved plans was lost':'Saved plans unavailable';status()});
+}
+function openProject(id,initial){
+  for(const u of unsubs)try{u()}catch{}
+  unsubs=[];const my=++gen;
+  pid=id;loaded=false;undo.length=redo.length=0;sel.clear();selLink=null;collapsed=new Set();pendingRemote=false;
+  Object.assign(remote,{tasks:null,links:null,resources:null,groups:null,meta:undefined});
+  if(!ro)stErr='';
+  if(mode!=='db'){S=normAll(initial||store.plans[id]||blankPlan());placeholder=false;if(S.tasks.some(t=>t.x==null))arrange(S);store.plans[id]=S;store.cur=id;saveStore()}
+  else{S=initial?normAll(initial):blankPlan((plist.find(p=>p.id===id)||{}).name);placeholder=!initial;if(S.tasks.some(t=>t.x==null))arrange(S);lsSet('plan90.cur',id)}
+  pane.scrollTo(0,0);compute();render();status();
+  if(mode!=='db')return;
+  const seen={tasks:0,links:0,resources:0,groups:0,meta:0},fresh={tasks:0,links:0,resources:0,groups:0,meta:0},all=o=>o.tasks&&o.links&&o.resources&&o.groups&&o.meta;
+  let showT=0;const show=()=>{if(my!==gen||showT)return;showT=setTimeout(()=>{showT=0;if(my!==gen)return;if(drag)pendingRemote=true;else{rebuild();compute();cleanSel();render()}},40)};
+  const timer=setTimeout(()=>{if(my!==gen||loaded)return;stErr='Saved plan can’t be reached yet';if(all(seen))show();status()},10000);
+  const on=(k,snap)=>{if(my!==gen)return;
     if(k==='meta'){const doc=snap.docs.find(x=>x.id==='project');remote.meta=doc?{...doc.data()}:null}
     else remote[k]=new Map(snap.docs.map(x=>[x.id,{...x.data(),id:x.id}]));
     seen[k]=1;if(!snap.metadata.fromCache)fresh[k]=1;
-    if(!loaded&&all(fresh)){loaded=true;clearTimeout(timer);stErr='';undo.length=redo.length=0}
+    if(!loaded&&all(fresh)){loaded=true;clearTimeout(timer);if(!ro)stErr='';undo.length=redo.length=0}
     if(loaded)show();status()};
-  const er=e=>{clearTimeout(timer);stErr=e&&e.code==='revoked'?'Connection to the saved plan was lost':'Saved plan unavailable';status()};
-  for(const k of ['tasks','links','resources','meta'])db.collection(k).onSnapshot(s=>on(k,s),er);
+  const er=e=>{if(my!==gen)return;clearTimeout(timer);stErr=e&&e.code==='revoked'?'Connection to the saved plan was lost':'Saved plan unavailable';status()};
+  for(const k of [...COLLS,'meta'])unsubs.push(db.collection(P(id)+k).onSnapshot(s=>on(k,s),er));
+}
+/* add a whole plan as a new project and switch to it */
+function addProject(plan){
+  const n=normAll(plan);if(n.tasks.some(t=>t.x==null))arrange(n);
+  const id=newPid(),order=nextOrder();
+  if(mode==='db'){const pre=P(id);for(const c of COLLS)for(const o of n[c])enq(pre+c+'/'+o.id,'set',clone(o));enq(pre+'meta/project','set',clone(n.meta));enq('projects/'+id,'set',{name:n.meta.name,order})}
+  else{store.projects.push({id,name:n.meta.name,order});store.plans[id]=n}
+  plistBuild();openProject(id,n);return id}
+function switchTo(id){if(id===pid||!plist.some(p=>p.id===id))return;closeMenu();openProject(id);flash('Opened '+S.meta.name)}
+function dupProject(){if(!editable())return;const n=clone(S);n.meta.name=(S.meta.name+' copy').slice(0,120);n.meta.sample=false;addProject(n);flash('Copied as '+n.meta.name)}
+function delProject(){
+  if(!editable())return;
+  if(plist.length<2)return msg('This is the only project. Make another one first (Project ▸ New project), then delete this one.');
+  const id=pid,name=S.meta.name,nt=S.tasks.length;
+  dialog(`<h2 id="dt">Delete project</h2><p>Delete “${esc(name)}” and its ${nt} task${nt===1?'':'s'}? ${mode==='db'?'It disappears for everyone who uses this planner, and this':'This'} can’t be undone.</p><p class="hint">To keep a copy, cancel and choose File ▸ Save a copy (.json) first.</p><div class="row"><button class="btn l" data-b="ok">Delete</button><button class="btn def" data-b="cancel">Cancel</button></div>`,()=>{
+    if(pid!==id)return;
+    if(mode==='db'){const pre=P(id);enq('projects/'+id,'del');for(const c of COLLS){const ids=new Set([...(remote[c]?remote[c].keys():[]),...S[c].map(o=>o.id)]);for(const k of ids)enq(pre+c+'/'+k,'del')}enq(pre+'meta/project','del')}
+    else{delete store.plans[id];store.projects=store.projects.filter(p=>p.id!==id)}
+    plistBuild();const nx=plist.find(p=>p.id!==id);openProject(nx.id);flash('Deleted '+name)});
 }
 
 /* ---------- actions ---------- */
-function createAt(x,y,kind,from){
+function createAt(x,y,kind,from,parent){
   const id=newId(),h=kind==='ms'?MH:BH;
-  const ok=apply(s=>{s.tasks.push({id,n:nextN(s),name:kind==='ms'?'New milestone':'New task',kind,dur:kind==='ms'?0:5,as:[],cost:0,pct:0,notes:'',x:Math.max(0,snap(x-BW/2)),y:Math.max(0,snap(y-h/2))});if(from)s.links.push({id:from+'~'+id,from,to:id})});
+  const ok=apply(s=>{s.tasks.push({id,n:nextN(s),name:kind==='ms'?'New milestone':'New task',kind,dur:kind==='ms'?0:5,as:[],cost:0,pct:0,notes:'',parent:parent||'',x:Math.max(0,snap(x-BW/2)),y:Math.max(0,snap(y-h/2))});if(from)s.links.push({id:from+'~'+id,from,to:id})});
   if(!ok)return;sel=new Set([id]);selLink=null;if(!lock)setTool('ptr');render();
   if(view==='schedule'){const t=C.byId.get(id),vx=t.x*zoom,vy=t.y*zoom;if(vx<pane.scrollLeft||vx+BW*zoom>pane.scrollLeft+pane.clientWidth||vy<pane.scrollTop||vy+BH*zoom>pane.scrollTop+pane.clientHeight)pane.scrollTo({left:vx-pane.clientWidth/3,top:vy-pane.clientHeight/3})}
   openInfo(id,true);
 }
 function newFromMenu(kind){
   const one=sel.size===1?C.byId.get([...sel][0]):null;
-  if(one)return createAt(one.x+CW+BW/2,one.y+hgt(one)/2,kind,one.id);
+  if(one)return createAt(one.x+CW+BW/2,one.y+hgt(one)/2,kind,one.id,one.parent);
   const maxY=S.tasks.reduce((m,t)=>Math.max(m,t.y+BH),0);createAt(24+BW/2,(S.tasks.length?maxY+40:30)+BH/2,kind);
 }
 function addLink(a,b){
@@ -1298,8 +742,8 @@ function setZoom(z){zoom=Math.min(2,Math.max(.4,Math.round(z*100)/100));render()
 const safeName=()=>(S.meta.name.replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim()||'Project').slice(0,80);
 function csv(){
   const q=v=>{v=String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const head=['#','Task','Type','Working days','Resources','Hours','Labour cost','Fixed cost','Total cost','% done','After #','Early start','Early finish','Late finish','Slack (working days)','Critical','Not before','Ongoing','Notes'];
-  const rows=[...S.tasks].sort((a,b)=>a.n-b.n).map(t=>{const r=C.r[t.id];return[t.n,t.name,t.kind==='ms'?'Milestone':'Task',dur(t),asText(t),Math.round(hrs(t)),Math.round(labour(t)),t.cost,Math.round(tcost(t)),t.pct,C.pre.get(t.id).map(i=>C.byId.get(i).n).join(' '),ymd(dur(t)?tStart(t):msDate(t)),ymd(tEnd(t)),ymd(lateEnd(t)),t.ongoing?'':r.slack,r.crit?'yes':'no',t.nb,t.ongoing?'yes':'',t.notes]});
+  const head=['#','WBS','Task','Group','Type','Working days','Resources','Hours','Labour cost','Fixed cost','Total cost','% done','After #','Early start','Early finish','Late finish','Slack (working days)','Critical','Not before','Ongoing','Notes'];
+  const rows=C.tree.filter(x=>!x.g).map(x=>{const t=x.it,r=C.r[t.id];return[t.n,x.wbs,t.name,(C.gby.get(t.parent)||{}).name||'',t.kind==='ms'?'Milestone':'Task',dur(t),asText(t),Math.round(hrs(t)),Math.round(labour(t)),t.cost,Math.round(tcost(t)),t.pct,C.pre.get(t.id).map(i=>C.byId.get(i).n).join(' '),ymd(dur(t)?tStart(t):msDate(t)),ymd(tEnd(t)),ymd(lateEnd(t)),t.ongoing?'':r.slack,r.crit?'yes':'no',t.nb,t.ongoing?'yes':'',t.notes]});
   return [head,...rows].map(r=>r.map(q).join(',')).join('\r\n');
 }
 function standalone(){
@@ -1310,18 +754,51 @@ function standalone(){
   d.getElementById('app').before(sc);
   return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;
 }
-function blobSave(fn,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:fn.endsWith('.html')?'text/html':fn.endsWith('.csv')?'text/csv':'application/json'}));a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+/* Microsoft Project XML (MSPDI), read by MS Project, QuickPlan/QuickPlanX, ProjectLibre and others */
+function msxml(){
+  const H=hpd(),em=8*60+Math.round(H*60),endT=pad(Math.floor(em/60))+':'+pad(em%60)+':00';
+  const xe=v=>String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  const D=d=>ymd(d)+'T08:00:00',F=d=>ymd(d)+'T'+endT,PT=h=>{const m=Math.round(h*60);return 'PT'+Math.floor(m/60)+'H'+(m%60)+'M0S'};
+  const L=C.tree,uid=new Map(L.map((x,i)=>[x.it.id,i+1])),fin=C.end>0?wd(C.end-1):wd(0);
+  const res=C.rnames.map((n,i)=>({n,r:resOf(n),uid:i+1}));
+  const week=[1,2,3,4,5,6,7].map(d=>d===1||d===7?`<WeekDay><DayType>${d}</DayType><DayWorking>0</DayWorking></WeekDay>`:`<WeekDay><DayType>${d}</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>${endT}</ToTime></WorkingTime></WorkingTimes></WeekDay>`).join('');
+  const exc=ls=>ls.map(l=>{const [a,b]=l.split(' to ');return `<WeekDay><DayType>0</DayType><DayWorking>0</DayWorking><TimePeriod><FromDate>${a}T00:00:00</FromDate><ToDate>${b||a}T23:59:00</ToDate></TimePeriod></WeekDay>`}).join('');
+  let cals=`<Calendar><UID>1</UID><Name>Standard</Name><IsBaseCalendar>1</IsBaseCalendar><WeekDays>${week}${exc(S.meta.holidays)}</WeekDays></Calendar>`;
+  for(const x of res)if(x.r&&x.r.off.length)cals+=`<Calendar><UID>${100+x.uid}</UID><Name>${xe(x.n)}</Name><IsBaseCalendar>0</IsBaseCalendar><BaseCalendarUID>1</BaseCalendarUID><WeekDays>${exc(x.r.off)}</WeekDays></Calendar>`;
+  const tx=L.map((x,i)=>{const u=i+1;
+    if(x.g){const g=x.it,q=C.gs.get(g.id),has=isFinite(q.es),st=has?D(q.d0):D(wd(0)),fi=has?F(q.d1):st;
+      return `<Task><UID>${u}</UID><ID>${u}</ID><Name>${xe(g.name||'(group)')}</Name><Type>1</Type><IsNull>0</IsNull><WBS>${x.wbs}</WBS><OutlineNumber>${x.wbs}</OutlineNumber><OutlineLevel>${x.depth+1}</OutlineLevel><Priority>500</Priority><Start>${st}</Start><Finish>${fi}</Finish><Duration>${PT((has?q.ef-q.es:0)*H)}</Duration><DurationFormat>7</DurationFormat><Milestone>0</Milestone><Summary>1</Summary>${g.notes?`<Notes>${xe(g.notes)}</Notes>`:''}</Task>`}
+    const t=x.it,r=C.r[t.id],ms=!dur(t),st=ms?(r.es>0?F(wd(r.es-1)):D(wd(0))):D(wd(r.es)),fi=ms?st:F(wd(r.ef-1));
+    return `<Task><UID>${u}</UID><ID>${u}</ID><Name>${xe(t.name||'(untitled)')}</Name><Type>1</Type><IsNull>0</IsNull><WBS>${x.wbs}</WBS><OutlineNumber>${x.wbs}</OutlineNumber><OutlineLevel>${x.depth+1}</OutlineLevel><Priority>500</Priority><Start>${st}</Start><Finish>${fi}</Finish><Duration>${PT(dur(t)*H)}</Duration><DurationFormat>7</DurationFormat><Work>${PT(hrs(t))}</Work><Milestone>${ms?1:0}</Milestone><Summary>0</Summary><Critical>${r.crit?1:0}</Critical><FixedCost>${t.cost}</FixedCost><FixedCostAccrual>3</FixedCostAccrual><PercentComplete>${t.pct}</PercentComplete><ConstraintType>${t.nb?4:0}</ConstraintType>${t.nb?`<ConstraintDate>${t.nb}T08:00:00</ConstraintDate>`:''}${t.notes||t.ongoing?`<Notes>${xe((t.ongoing?'Ongoing task in Plan 90: runs to the project finish. ':'')+t.notes)}</Notes>`:''}${C.pre.get(t.id).map(p=>`<PredecessorLink><PredecessorUID>${uid.get(p)}</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>`).join('')}</Task>`}).join('');
+  const rx=res.map(x=>`<Resource><UID>${x.uid}</UID><ID>${x.uid}</ID><Name>${xe(x.n)}</Name><Type>1</Type><IsNull>0</IsNull><MaxUnits>1</MaxUnits><StandardRate>${x.r?x.r.rate:0}</StandardRate><StandardRateFormat>2</StandardRateFormat>${x.r&&x.r.off.length?`<CalendarUID>${100+x.uid}</CalendarUID>`:''}${x.r&&x.r.notes?`<Notes>${xe(x.r.notes)}</Notes>`:''}</Resource>`).join('');
+  let k=0;const ru=new Map(res.map(x=>[x.n,x.uid]));
+  const ax=L.filter(x=>!x.g).map(x=>{const t=x.it,r=C.r[t.id],ms=!dur(t);return t.as.map(a=>`<Assignment><UID>${++k}</UID><TaskUID>${uid.get(t.id)}</TaskUID><ResourceUID>${ru.get(a.n)}</ResourceUID><Finish>${ms?D(wd(r.es)):F(wd(r.ef-1))}</Finish><Start>${D(wd(r.es))}</Start><Units>${a.u/100}</Units><Work>${PT(dur(t)*H*a.u/100)}</Work></Assignment>`).join('')}).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Project xmlns="http://schemas.microsoft.com/project"><SaveVersion>14</SaveVersion><Name>${xe(safeName())}.xml</Name><Title>${xe(S.meta.name)}</Title><CreationDate>${ymd(today())}T08:00:00</CreationDate><ScheduleFromStart>1</ScheduleFromStart><StartDate>${D(wd(0))}</StartDate><FinishDate>${F(fin)}</FinishDate><CurrencyDigits>2</CurrencyDigits><CurrencySymbol>${xe(S.meta.cur)}</CurrencySymbol><CalendarUID>1</CalendarUID><DefaultStartTime>08:00:00</DefaultStartTime><DefaultFinishTime>${endT}</DefaultFinishTime><MinutesPerDay>${Math.round(H*60)}</MinutesPerDay><MinutesPerWeek>${Math.round(H*300)}</MinutesPerWeek><DaysPerMonth>20</DaysPerMonth><DefaultTaskType>1</DefaultTaskType><DurationFormat>7</DurationFormat><WorkFormat>2</WorkFormat><Calendars>${cals}</Calendars><Tasks><Task><UID>0</UID><ID>0</ID><Name>${xe(S.meta.name)}</Name><Type>1</Type><IsNull>0</IsNull><OutlineNumber>0</OutlineNumber><OutlineLevel>0</OutlineLevel><Start>${D(wd(0))}</Start><Finish>${F(fin)}</Finish><Duration>${PT(C.end*H)}</Duration><DurationFormat>7</DurationFormat><Milestone>0</Milestone><Summary>1</Summary></Task>${tx}</Tasks><Resources>${rx}</Resources><Assignments>${ax}</Assignments></Project>\n`;
+}
+function crc32(u){let c=~0;for(let i=0;i<u.length;i++){c^=u[i];for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1}return ~c>>>0}
+function zip1(name,text){
+  const en=new TextEncoder(),nm=en.encode(name),dt=en.encode(text),cr=crc32(dt),n=dt.length;
+  const lh=new DataView(new ArrayBuffer(30)),ch=new DataView(new ArrayBuffer(46)),eo=new DataView(new ArrayBuffer(22));
+  [[0,0x04034b50,4],[4,20],[6,0x800],[8,0],[10,0],[12,0x21],[14,cr,4],[18,n,4],[22,n,4],[26,nm.length],[28,0]].forEach(([o,v,w])=>w===4?lh.setUint32(o,v,true):lh.setUint16(o,v,true));
+  [[0,0x02014b50,4],[4,20],[6,20],[8,0x800],[10,0],[12,0],[14,0x21],[16,cr,4],[20,n,4],[24,n,4],[28,nm.length],[30,0],[32,0],[34,0],[36,0],[38,0,4],[42,0,4]].forEach(([o,v,w])=>w===4?ch.setUint32(o,v,true):ch.setUint16(o,v,true));
+  [[0,0x06054b50,4],[4,0],[6,0],[8,1],[10,1],[12,46+nm.length,4],[16,30+nm.length+n,4],[20,0]].forEach(([o,v,w])=>w===4?eo.setUint32(o,v,true):eo.setUint16(o,v,true));
+  return new Blob([lh,nm,dt,ch,nm,eo],{type:'application/zip'});
+}
+function blobSave(fn,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:fn.endsWith('.html')?'text/html':fn.endsWith('.csv')?'text/csv':fn.endsWith('.xml')?'application/xml':'application/json'}));a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 async function saveFile(kind){
-  const data=kind==='csv'?csv():kind==='html'?standalone():JSON.stringify({format:'plan90',version:1,...S},null,2),fn=safeName()+'.'+kind;
+  const data=kind==='csv'?csv():kind==='html'?standalone():kind==='xml'?msxml():JSON.stringify({format:'plan90',version:1,...S},null,2),fn=safeName()+'.'+kind;
   if(!dl&&!window.claude){blobSave(fn,data);flash('Saved '+fn);return}
   if(!dl)return exportDlg(data,kind);
-  try{await dl.save({filename:fn,data});flash('Saved '+fn)}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return;exportDlg(data,kind)}
+  try{await dl.save({filename:fn,data});flash('Saved '+fn)}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return;
+    if(kind==='xml'&&e&&(e.code==='rejected_extension'||e.code==='extension_not_enabled')){const zn=safeName()+'.zip';try{await dl.save({filename:zn,data:zip1(fn,data)});flash('Saved '+zn+': unzip it for the .xml')}catch(e2){if(e2&&(e2.code==='declined'||e2.code==='rate_limited'))return;exportDlg(data,kind)}return}
+    exportDlg(data,kind)}
 }
 function act(a){
   if(a[0]==='#'){location.hash=a;return}
-  const A={about,guide,newp,open:openDlg,savejson:()=>saveFile('json'),savehtml:()=>saveFile('html'),csv:()=>saveFile('csv'),sample:loadSample,undo:doUndo,redo:doRedo,del,all:()=>{if(view!=='schedule')location.hash='#schedule';selAll()},
+  if(a.startsWith('p:')){switchTo(a.slice(2));return}
+  const A={about,guide,newp,pdup:dupProject,pdel:delProject,open:openDlg,savejson:()=>saveFile('json'),savehtml:()=>saveFile('html'),xml:()=>saveFile('xml'),csv:()=>saveFile('csv'),sample:loadSample,undo:doUndo,redo:doRedo,del,all:()=>{if(view!=='schedule')location.hash='#schedule';selAll()},
     newtask:()=>newFromMenu('task'),newms:()=>newFromMenu('ms'),info:()=>sel.size===1?openInfo([...sel][0]):msg('Select one box first (click it on the schedule chart).'),linksel:linkSel,proj:projDlg,
-    arrange:()=>apply(arrange),newres:newRes,resinfo:()=>location.hash='#resource-entry',zin:()=>setZoom(zoom*1.25),zout:()=>setZoom(zoom/1.25),z1:()=>setZoom(1)};
+    arrange:()=>apply(s=>{if(s.groups.length)lanes(s,C.r);else arrange(s)}),newgroup:newGroup,newres:newRes,resinfo:()=>location.hash='#resource-entry',zin:()=>setZoom(zoom*1.25),zout:()=>setZoom(zoom/1.25),z1:()=>setZoom(1)};
   A[a]&&A[a]();
 }
 
@@ -1344,20 +821,96 @@ function guide(){dialog(`<h2 id="dt">Quick guide</h2><ul>
 <li><b>Delete</b> removes boxes or a selected line. <b>⌘Z</b> undoes.</li>
 <li><b>Task Entry</b> (key 3) is the same plan as a table; “After #” takes task numbers such as 2, 5, and “Resources” takes names with an optional share, such as Noah M., Calvin K. 50%.</li>
 <li><b>Resource Entry</b> (key 4) is the list of people: cost per hour, days off and notes. Labour cost is working days × hours per day × share × rate.</li>
-<li>Holidays and the start date are in <b>Schedule ▸ Project info</b>.</li>
-<li>Every change is saved as you go. <b>File ▸ Save as stand-alone page</b> writes one .html file with this plan inside, to open in any browser or send to someone. <b>Save a copy (.json)</b> writes just the data, for File ▸ Open.</li></ul>${btns('OK')}`)}
-function newp(){if(!editable())return;confirmDlg('Start a new, empty project? The current plan is replaced. Edit ▸ Undo brings it back until you close the page; save a copy first if you want to keep it.','New',()=>{apply(s=>{s.tasks=[];s.links=[];s.resources=[];s.meta={name:'Untitled project',start:ymd(today()),holidays:[],cur:s.meta.cur,sample:false}});sel.clear();setTimeout(projDlg,0)})}
-function loadSample(){if(!editable())return;confirmDlg('Open the sample project (a 15-task drone build)? It replaces the current plan; Edit ▸ Undo brings that back.','Open',()=>{apply(s=>{Object.assign(s,sample())});sel.clear();render()})}
-function exportDlg(text,kind){dialog(`<h2 id="dt">Copy your ${kind==='csv'?'task list':kind==='html'?'stand-alone page':'project'}</h2><p>Saving a file isn’t available here. Copy this text and save it as a file ending in <b>.${kind}</b>.</p><textarea id="xT" rows="10" readonly spellcheck="false">${esc(text)}</textarea><div class="row"><button class="btn" data-b="copy">Copy</button><button class="btn def" data-b="ok">Done</button></div>`,null,{copy:async()=>{try{await navigator.clipboard.writeText(text);flash('Copied')}catch{const t=$('#xT');t.focus();t.select()}}})}
+<li><b>Groups</b> (Task ▸ New group) bundle tasks, as in a WBS. They show as summary rows in Task Timeline and Task Entry, where ▾ folds them, and in Task Entry you pick each task’s group.</li>
+<li><b>Projects</b>: one planner holds several projects. Pick one at the top of the <b>Project</b> menu; there you also make a new one, copy or delete one, and set its start date and holidays (<b>Project info</b>). Everyone who uses this planner sees the same list.</li>
+<li><b>File ▸ Open</b> brings in a .json saved from this planner, or a .csv exported from QuickPlan, as a new project: groups, milestones, resources and their shares, links and % done come along, and cost per hour is worked out from QuickPlan’s labour cost.</li>
+<li>Every change is saved as you go. <b>File ▸ Save as stand-alone page</b> writes one .html file with the project you have open inside, to open in any browser or send to someone. <b>Save a copy (.json)</b> writes just the data, for File ▸ Open.</li>
+<li><b>File ▸ Export for MS Project, QuickPlan</b> writes a Microsoft Project XML file. Saved from claude.ai it comes inside a .zip: unzip it, then open the .xml in QuickPlan, MS Project or ProjectLibre.</li></ul>${btns('OK')}`)}
+function newp(){if(!editable())return;
+  dialog(`<h2 id="dt">New project</h2><label>Project name<input id="nN" maxlength="120" value="Untitled project"></label><label>Start date<input id="nS" type="date" value="${ymd(today())}"></label><p class="hint">It starts empty. The project you have open now stays as it is: switch between projects in the Project menu.</p><p id="perr" class="err" role="alert"></p>${btns('Create','Cancel')}`,()=>{
+    const st=$('#nS').value;if(!pd(st)){$('#perr').textContent='Pick a start date.';return false}
+    addProject({meta:{name:$('#nN').value.trim().slice(0,120)||'Untitled project',start:st,cur:S.meta.cur,hpd:S.meta.hpd,holidays:[]},tasks:[],links:[],resources:[],groups:[]});flash('Created '+S.meta.name)});
+  $('#nN').select()}
+function loadSample(){if(!editable())return;confirmDlg(`Add the sample project (a 15-task drone build) as a new project?${mode==='db'?' Everyone who uses this planner sees it in the Project menu.':''} Project ▸ Delete project removes it again.`,'Add',()=>{addProject(sample());flash('Sample project added')})}
+function exportDlg(text,kind){dialog(`<h2 id="dt">Copy your ${kind==='csv'?'task list':kind==='html'?'stand-alone page':kind==='xml'?'Microsoft Project file':'project'}</h2><p>Saving a file isn’t available here. Copy this text and save it as a file ending in <b>.${kind}</b>.</p><textarea id="xT" rows="10" readonly spellcheck="false">${esc(text)}</textarea><div class="row"><button class="btn" data-b="copy">Copy</button><button class="btn def" data-b="ok">Done</button></div>`,null,{copy:async()=>{try{await navigator.clipboard.writeText(text);flash('Copied')}catch{const t=$('#xT');t.focus();t.select()}}})}
+/* ---------- QuickPlan CSV import ---------- */
+const MON={january:1,jan:1,januari:1,february:2,feb:2,februari:2,march:3,mar:3,maart:3,mrt:3,april:4,apr:4,may:5,mei:5,june:6,jun:6,juni:6,july:7,jul:7,juli:7,august:8,aug:8,augustus:8,september:9,sep:9,sept:9,october:10,oct:10,oktober:10,okt:10,november:11,nov:11,december:12,dec:12};
+function pdate(v){v=String(v||'').trim().replace(/\./g,' ').replace(/\s+/g,' ');let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v);if(m)return new Date(+m[1],m[2]-1,+m[3]);
+  m=/^(?:[a-z]+,? )?(\d{1,2}) ([a-z]+),? (\d{4})/i.exec(v);if(m&&MON[m[2].toLowerCase()])return new Date(+m[3],MON[m[2].toLowerCase()]-1,+m[1]);
+  m=/^(?:[a-z]+,? )?([a-z]+) (\d{1,2}),? (\d{4})/i.exec(v);if(m&&MON[m[1].toLowerCase()])return new Date(+m[3],MON[m[1].toLowerCase()]-1,+m[2]);
+  m=/^(\d{1,2})[\/ -](\d{1,2})[\/ -](\d{4})/.exec(v);if(m)return new Date(+m[3],m[2]-1,+m[1]);return null}
+function parseCSV(text,dl){const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===dl){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function lsq(A,b,n){const M=Array.from({length:n},()=>new Array(n+1).fill(0));
+  A.forEach((row,k)=>{for(let i=0;i<n;i++){if(!row[i])continue;for(let j=0;j<n;j++)M[i][j]+=row[i]*row[j];M[i][n]+=row[i]*b[k]}});
+  for(let i=0;i<n;i++)M[i][i]+=1e-9;
+  for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];const d=M[c][c];if(Math.abs(d)<1e-12)continue;for(let r=0;r<n;r++){if(r===c)continue;const f=M[r][c]/d;if(!f)continue;for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k]}}
+  return M.map((r,i)=>Math.abs(r[i])<1e-12?0:r[n]/r[i])}
+function fromQuickPlan(text,fname){
+  text=String(text).replace(/^\uFEFF/,'');const l0=text.split(/\r?\n/,1)[0],dl=l0.includes('\t')?'\t':(l0.match(/;/g)||[]).length>(l0.match(/,/g)||[]).length?';':',';
+  const rows=parseCSV(text,dl);if(rows.length<2)return 'That file has no task rows.';
+  const H=rows[0].map(h=>h.trim().toLowerCase()),col=(...a)=>{for(const x of a){const i=H.indexOf(x);if(i>=0)return i}return -1};
+  const cW=col('wbs','outline number'),cT=col('task','name','task name'),cK=col('task kind','kind'),cS=col('start','start date'),cF=col('finish','finish date','end'),cD=col('days'),cP=col('% comp.','% complete','% comp','percent complete'),cR=col('resource','resources','resource names'),cWk=col('work'),cL=col('labor','labour'),cM=col('mat.','material','materials'),cPr=col('predecessors'),cN=col('notes');
+  if(cW<0||cT<0||cS<0||cF<0)return 'This doesn’t look like a QuickPlan export: it needs WBS, Task, Start and Finish columns.';
+  const g=(r,i)=>i<0?'':String(r[i]??'').trim();
+  const recs=rows.slice(1).map(r=>({w:g(r,cW),name:g(r,cT),kind:g(r,cK),s:g(r,cS),f:g(r,cF),d:g(r,cD),p:g(r,cP),res:g(r,cR),work:g(r,cWk),lab:g(r,cL),mat:g(r,cM),pre:g(r,cPr),notes:g(r,cN)})).filter(r=>r.w&&r.name);
+  const byW=new Map(recs.map(r=>[r.w,r])),isG=r=>cK>=0?/group|summary/i.test(r.kind):recs.some(x=>x.w.startsWith(r.w+'.'));
+  const rp={weekend:[],wkms:[],moved:[],skipped:[],bad:[],grpLinks:0},idOf=new Map(),raw=new Map();
+  recs.forEach(r=>idOf.set(r.w,(isG(r)?'g':'q')+r.w.replace(/[^0-9A-Za-z]+/g,'-')));
+  const work=(a,b)=>{let n=0,d=new Date(a);while(d<=b&&n<5000){const w=d.getDay();if(w>0&&w<6)n++;d=addD(d,1)}return n};
+  const groups=[],tasks=[];let n=0,min=null;
+  for(const r of recs){n++;const id=idOf.get(r.w),pw=r.w.includes('.')?r.w.slice(0,r.w.lastIndexOf('.')):'',pr=byW.get(pw),parent=pr&&isG(pr)?idOf.get(pw):'';
+    if(isG(r)){groups.push({id,n,name:r.name,parent,notes:r.notes});continue}
+    const st=pdate(r.s),fi=pdate(r.f)||st;if(!st){rp.bad.push(r.w+' '+r.name);continue}
+    if(!min||st<min)min=st;
+    const ms=/milestone/i.test(r.kind);if(ms&&(st.getDay()===0||st.getDay()===6))rp.wkms.push(r.w+' '+r.name);let d=r.d!==''&&isFinite(+r.d)?Math.round(+r.d):work(st,fi);const notes=r.notes?[r.notes]:[];
+    if(!ms&&d<1){d=1;rp.weekend.push(r.w+' '+r.name);notes.push('In QuickPlan this task falls on a weekend only; the planner works Monday to Friday, so it is set to 1 working day.')}
+    let pc=r.p===''?0:parseFloat(r.p);if(!isFinite(pc))pc=0;if(pc<=1&&!r.p.includes('%'))pc*=100;
+    const as=normAs({as:r.res.split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const m=/^(.*?)\s*\[\s*(\d+(?:\.\d+)?)\s*%?\s*\]$/.exec(x);return m?{n:m[1],u:Math.round(+m[2])}:{n:x,u:100}})});
+    tasks.push({id,n,name:r.name,kind:ms?'ms':'task',dur:ms?0:d,as,cost:num(r.mat,0,1e12),pct:Math.round(num(pc,0,100)),notes:notes.join(' '),nb:ymd(st),parent,x:null,y:null});raw.set(id,r)}
+  const links=[],tid=new Set(tasks.map(t=>t.id)),pairs=new Set();
+  for(const r of recs)for(const p of r.pre.split(/[,;]/).map(x=>x.trim().replace(/\s*(FS|SS|FF|SF)\b.*$/i,'')).filter(Boolean)){const a=idOf.get(p),b=idOf.get(r.w);
+    if(!a||!b){rp.skipped.push(p+' → '+r.w);continue}if(!tid.has(a)||!tid.has(b)){rp.grpLinks++;continue}const k=a+'~'+b;if(!pairs.has(k)){pairs.add(k);links.push({id:k,from:a,to:b})}}
+  const names=[...new Set(tasks.flatMap(t=>t.as.map(a=>a.n)))],ix=new Map(names.map((x,i)=>[x,i])),A=[],B=[];
+  for(const t of tasks){const r=raw.get(t.id),lab=parseFloat(r.lab);if(!(lab>0)||!t.as.length)continue;const su=t.as.reduce((a,x)=>a+x.u,0),wk=parseFloat(r.work)>0?parseFloat(r.work):t.dur*8*su/100,row=new Array(names.length).fill(0);for(const a of t.as)row[ix.get(a.n)]+=wk*a.u/su;A.push(row);B.push(lab)}
+  const rates=names.length?lsq(A,B,names.length):[];
+  const resources=names.map((x,i)=>({id:'r'+i+newRid().slice(1),name:x,rate:Math.max(0,Math.round((rates[i]||0)*100)/100),off:[],notes:''}));
+  let fit=0;A.forEach((row,k)=>{const v=row.reduce((a,h,i)=>a+h*resources[i].rate,0);fit=Math.max(fit,Math.abs(v-B[k])/B[k])});
+  const name=String(fname||'').replace(/\.[^.]+$/,'').replace(/^[0-9a-f]{6,}-/i,'').replace(/[_]+/g,' ').trim()||'Imported project';
+  const plan=normAll({meta:{name,start:ymd(min||today()),holidays:[],cur:'€',hpd:8},tasks,links,resources,groups});
+  if(hasCycle(plan))return 'The links in that file form a loop, so it can’t be scheduled.';
+  const keep=S;S=plan;compute();
+  for(const t of plan.tasks){const r=C.r[t.id],want=idxOf(pd(t.nb))+(t.kind==='ms'?1:0);if(r.es>want)rp.moved.push(C.wbs.get(t.id)+' '+t.name+': now '+fD(dur(t)?wd(r.es):msDate(t)))}
+  for(const t of plan.tasks){const r=C.r[t.id];if(!r.held&&(C.pre.get(t.id).length||r.es===(t.kind==='ms'?1:0)))t.nb=''}
+  compute();lanes(plan,C.r);
+  S=keep;compute();
+  return{plan,rep:{...rp,counts:{tasks:plan.tasks.filter(t=>t.kind!=='ms').length,ms:plan.tasks.filter(t=>t.kind==='ms').length,groups:plan.groups.length,links:plan.links.length,people:names.length},rates:resources.map(x=>[x.name,x.rate]),fit}};
+}
+function importReport(rp){const li=a=>a.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')+(a.length>8?`<li>and ${a.length-8} more</li>`:'');
+  dialog(`<h2 id="dt">Imported from QuickPlan</h2><p>${rp.counts.tasks} tasks, ${rp.counts.ms} milestones, ${rp.counts.groups} groups, ${rp.counts.links} links and ${rp.counts.people} people. Tasks keep their QuickPlan start dates (as “not before” dates where no link already sets them).</p>
+  ${rp.rates.length?`<p><b>Cost per hour</b>, worked out from QuickPlan’s labour cost and hours: ${esc(rp.rates.map(([n,r])=>n+' '+money(r)).join(', '))}.${rp.fit>0.01?' They don’t reproduce every task’s cost exactly; check them in Resource Entry.':''}</p>`:''}
+  ${rp.moved.length?`<p><b>Moved by a link</b>: in QuickPlan these start before the task they come after.</p><ul>${li(rp.moved)}</ul>`:''}
+  ${rp.weekend.length?`<p><b>Weekend-only tasks</b>, set to 1 working day:</p><ul>${li(rp.weekend)}</ul>`:''}
+  ${rp.wkms.length?`<p><b>Milestones dated on a weekend</b>, now on the Monday after:</p><ul>${li(rp.wkms)}</ul>`:''}
+  ${rp.grpLinks?`<p>${rp.grpLinks} link${rp.grpLinks>1?'s':''} to or from a group left out: the planner links tasks only.</p>`:''}
+  ${rp.skipped.length?`<p>Links to rows that don’t exist, left out: ${esc(rp.skipped.join(', '))}.</p>`:''}
+  ${rp.bad.length?`<p>Rows without a readable start date, left out:</p><ul>${li(rp.bad)}</ul>`:''}${btns('OK')}`)}
 function openDlg(){
   if(!editable())return;
-  dialog(`<h2 id="dt">Open a project</h2><p>Choose a <b>.json</b> file saved from this planner, or paste its contents. It replaces the current plan (Edit ▸ Undo brings that back).</p><p><input type="file" id="oF" accept=".json,application/json"></p><label class="tall">Or paste<textarea id="oT" rows="6" spellcheck="false"></textarea></label><p id="perr" class="err" role="alert"></p>${btns('Open','Cancel')}`,()=>{
-    let o;try{o=JSON.parse($('#oT').value)}catch{$('#perr').textContent='That isn’t project data (JSON).';return false}
-    if(!o||!Array.isArray(o.tasks)){$('#perr').textContent='No task list found in that data.';return false}
-    const n=normAll(o);if(hasCycle(n)){$('#perr').textContent='The links in that file form a loop, so it can’t be scheduled.';return false}
-    if(n.tasks.some(t=>t.x==null))arrange(n);
-    apply(s=>{Object.assign(s,n)});sel.clear();render();flash('Opened '+n.meta.name)});
-  $('#oF').addEventListener('change',async e=>{const f=e.target.files[0];if(f){$('#oT').value=await f.text();$('#perr').textContent=''}});
+  let fname='';
+  dialog(`<h2 id="dt">Open a project</h2><p>Choose a <b>.json</b> file saved from this planner, or a <b>.csv</b> exported from QuickPlan, or paste its contents. It opens as a new project; the project you have open now stays as it is.</p><p><input type="file" id="oF" accept=".json,.csv,application/json,text/csv"></p><label class="tall">Or paste<textarea id="oT" rows="6" spellcheck="false"></textarea></label><p id="perr" class="err" role="alert"></p>${btns('Open','Cancel')}`,()=>{
+    const txt=$('#oT').value.trim();let n,rp=null;
+    if(!txt){$('#perr').textContent='Choose a file or paste its contents first.';return false}
+    if(txt[0]==='{'){let o;try{o=JSON.parse(txt)}catch{$('#perr').textContent='That isn’t project data (JSON).';return false}
+      if(!o||!Array.isArray(o.tasks)){$('#perr').textContent='No task list found in that data.';return false}
+      n=normAll(o);if(hasCycle(n)){$('#perr').textContent='The links in that file form a loop, so it can’t be scheduled.';return false}
+      if(n.tasks.some(t=>t.x==null))arrange(n)}
+    else{const res=fromQuickPlan(txt,fname);if(typeof res==='string'){$('#perr').textContent=res;return false}n=res.plan;rp=res.rep}
+    addProject(n);
+    if(rp)setTimeout(()=>importReport(rp),0);else flash('Opened '+n.meta.name)});
+  $('#oF').addEventListener('change',async e=>{const f=e.target.files[0];if(f){fname=f.name;$('#oT').value=await f.text();$('#perr').textContent=''}});
 }
 function projDlg(){
   const m=S.meta,fin=C.end>0?wd(C.end-1):wd(0);
@@ -1376,6 +929,7 @@ function openInfo(id,fresh){
   const resl=C.rnames,asRow=a=>`<div class="ar"><input class="an" list="resl" value="${esc(a.n)}" aria-label="Resource" maxlength="60" autocomplete="off"><input class="au" type="number" min="1" max="1000" step="5" value="${a.u}" aria-label="Share in percent"><span>%</span><button class="x" type="button" data-b="rmres" aria-label="Remove resource">×</button></div>`;
   dialog(`<h2 id="dt">${ms?'Milestone':'Task'} info</h2>
   <label>Name<input id="fN" value="${esc(t.name)}" maxlength="200"></label>
+  ${S.groups.length?`<label>Group<select id="fG">${gOptions(t.parent)}</select></label>`:''}
   <label>Milestone<span><input type="checkbox" id="fM"${ms?' checked':''}></span></label>
   <label>Ongoing<span class="u"><input type="checkbox" id="fO"${t.ongoing?' checked':''}${ms?' disabled':''}> runs to the finish, never critical</span></label>
   <label>Duration<span class="u"><input id="fD" type="number" min="0" max="2000" step="1" inputmode="numeric" value="${dur(t)}"${ms||t.ongoing?' disabled':''}> working days</span></label>
@@ -1386,7 +940,7 @@ function openInfo(id,fresh){
   <label class="tall">Notes<textarea id="fT" rows="3">${esc(t.notes)}</textarea></label>
   <div class="calc"><span>Early start</span><b>${esc(fL(dur(t)?tStart(t):msDate(t)))}</b><span>Early finish</span><b>${esc(fL(tEnd(t)))}</b><span>Late finish</span><span>${esc(fL(lateEnd(t)))}</span><span>Start set by</span><span>${r.held?'its not-before date':C.pre.get(id).length?'the tasks it comes after':'the project start'}</span><span>Slack</span><span>${t.ongoing?'not counted: ongoing task':r.crit?'none: on the critical path':r.slack+' working day'+(r.slack>1?'s':'')}</span><span>Labour</span><span>${Math.round(hrs(t))} h${labour(t)?' · '+esc(money(labour(t))):''}</span><span>Total cost</span><span>${tcost(t)?esc(money(tcost(t))):'–'}</span><span>Comes after</span><span>${esc(names(C.pre.get(id)))}</span><span>Comes before</span><span>${esc(names(C.suc.get(id)))}</span></div>
   <div class="row"><button class="btn l" data-b="delete">Delete</button><button class="btn" data-b="cancel">Cancel</button><button class="btn def" data-b="ok">OK</button></div>`,()=>{
-    const isMs=$('#fM').checked,isOg=!isMs&&$('#fO').checked,nv={name:$('#fN').value.trim().slice(0,200),kind:isMs?'ms':'task',ongoing:isOg,dur:isMs?0:Math.round(num($('#fD').value,0,2000)),as:canon(normAs({as:[...dlg.querySelectorAll('.ar')].map(x=>({n:x.querySelector('.an').value,u:+x.querySelector('.au').value||100}))})),cost:num($('#fC').value,0,1e12),pct:Math.round(num($('#fP').value,0,100)),notes:$('#fT').value.slice(0,2000),nb:pd($('#fB').value)?$('#fB').value:''};
+    const isMs=$('#fM').checked,isOg=!isMs&&$('#fO').checked,nv={name:$('#fN').value.trim().slice(0,200),kind:isMs?'ms':'task',ongoing:isOg,dur:isMs?0:Math.round(num($('#fD').value,0,2000)),as:canon(normAs({as:[...dlg.querySelectorAll('.ar')].map(x=>({n:x.querySelector('.an').value,u:+x.querySelector('.au').value||100}))})),cost:num($('#fC').value,0,1e12),pct:Math.round(num($('#fP').value,0,100)),notes:$('#fT').value.slice(0,2000),nb:pd($('#fB').value)?$('#fB').value:'',parent:$('#fG')?$('#fG').value:t.parent};
     const cur=S.tasks.find(k=>k.id===id);if(!cur||Object.keys(nv).every(k=>JSON.stringify(cur[k])===JSON.stringify(nv[k])))return;
     apply(s=>{const x=s.tasks.find(k=>k.id===id);if(!x)return;if(x.kind!==nv.kind)x.y+=nv.kind==='ms'?(BH-MH)/2:-(BH-MH)/2;Object.assign(x,nv);ensureRes(s,nv.as)})},
     {delete:()=>{closeDlg();selLink=null;sel=new Set([id]);del()},addres:()=>{$('#asg').insertAdjacentHTML('beforeend',asRow({n:'',u:100}));const l=[...dlg.querySelectorAll('.an')].pop();l&&l.focus()},rmres:b=>b.closest('.ar').remove()});
@@ -1397,19 +951,20 @@ function openInfo(id,fresh){
 
 /* ---------- menus ---------- */
 const MENUS=[["Plan '90",[["About Plan '90…",'about'],['Quick guide…','guide']]],
- ['File',[['New project…','newp'],['Open…','open','⌘O'],['-'],['Save as stand-alone page (.html)','savehtml'],['Save a copy (.json)','savejson','⌘S'],['Export task list (.csv)','csv'],['-'],['Open sample project…','sample']]],
+ ['File',[['Open…','open','⌘O'],['Open sample project…','sample'],['-'],['Save as stand-alone page (.html)','savehtml'],['Save a copy (.json)','savejson','⌘S'],['Export for MS Project, QuickPlan (.xml)','xml'],['Export task list (.csv)','csv']]],
  ['Edit',[['Undo','undo','⌘Z'],['Redo','redo','⇧⌘Z'],['-'],['Delete','del','⌫'],['Select all','all','⌘A']]],
- ['Task',[['New task','newtask'],['New milestone','newms'],['Task info…','info','⌘I'],['-'],['Link selected','linksel'],['-'],['Resource list…','resinfo']]],
- ['Schedule',[['Project info…','proj'],['Arrange chart','arrange'],['-'],['Reduce','zout','−'],['Enlarge','zin','+'],['Actual size','z1']]],
+ ['Project',()=>[...plist.map(p=>[p.name,'p:'+p.id]),...(plist.length?[['-']]:[]),['New project…','newp'],['Duplicate project','pdup'],['Project info…','proj'],['-'],['Delete project…','pdel']]],
+ ['Task',[['New task','newtask'],['New milestone','newms'],['New group','newgroup'],['Task info…','info','⌘I'],['-'],['Link selected','linksel'],['-'],['Resource list…','resinfo']]],
+ ['Schedule',[['Arrange chart','arrange'],['-'],['Reduce','zout','−'],['Enlarge','zin','+'],['Actual size','z1']]],
  ['Chart',Object.keys(VIEWS).map((k,i)=>[VIEWS[k],'#'+k,String(i+1)])]];
-mb.innerHTML=MENUS.map((m,i)=>`<button data-m="${i}" aria-haspopup="menu" aria-expanded="false"${i?'':' class="app"'}>${m[0]}</button>`).join('')+'<span id="st" role="status"></span><button id="download-original-json" type="button">Download original JSON</button><button id="download-current-json" type="button">Download current JSON</button>';
-$('#download-original-json').addEventListener('click',()=>{const el=$('#original-plan-data');blobSave('Strathmore WFA UTM system phase one (1) - original.json',el.textContent);});
-$('#download-current-json').addEventListener('click',()=>saveFile('json'));
-function disabled(a){return a==='undo'?!undo.length:a==='redo'?!redo.length:a==='del'?!(sel.size||selLink):a==='info'?sel.size!==1:a==='linksel'?sel.size<2:a==='z1'?zoom===1:false}
+mb.innerHTML=MENUS.map((m,i)=>`<button data-m="${i}" aria-haspopup="menu" aria-expanded="false"${i?'':' class="app"'}>${m[0]}</button>`).join('')+'<span id="st" role="status"></span>';
+function disabled(a){return a==='pdel'?plist.length<2:a==='undo'?!undo.length:a==='redo'?!redo.length:a==='del'?!(sel.size||selLink):a==='info'?sel.size!==1:a==='linksel'?sel.size<2:a==='z1'?zoom===1:false}
 function openMenu(i,kb){
   closeMenu();openM=i;const b=mb.querySelector(`[data-m="${i}"]`);b.setAttribute('aria-expanded','true');
   const m=document.createElement('div');m.className='menu';m.id='menu';m.setAttribute('role','menu');
-  m.innerHTML=MENUS[i][1].map(([label,a,k])=>label==='-'?'<hr>':`<button role="${a[0]==='#'?'menuitemradio':'menuitem'}" data-a="${a}"${disabled(a)?' disabled':''}${a[0]==='#'?` aria-checked="${a==='#'+view}"`:''}><span>${label}</span><span>${k||''}</span></button>`).join('');
+  const items=typeof MENUS[i][1]==='function'?MENUS[i][1]():MENUS[i][1];
+  m.innerHTML=items.map(([label,a,k])=>{if(label==='-')return '<hr>';const pr=a.startsWith('p:'),rad=a[0]==='#'||pr;
+    return `<button role="${rad?'menuitemradio':'menuitem'}" data-a="${esc(a)}"${disabled(a)?' disabled':''}${rad?` aria-checked="${pr?a==='p:'+pid:a==='#'+view}"`:''}><span>${esc(label)}</span><span>${k||''}</span></button>`}).join('');
   document.body.append(m);const r=b.getBoundingClientRect();m.style.left=Math.max(0,Math.min(r.left,innerWidth-m.offsetWidth-4))+'px';m.style.top=r.bottom+'px';
   m.addEventListener('click',e=>{const x=e.target.closest('[data-a]');if(x&&!x.disabled){closeMenu();act(x.dataset.a)}});
   m.addEventListener('keydown',e=>{const items=[...m.querySelectorAll('button:not(:disabled)')],k=items.indexOf(document.activeElement);
@@ -1467,10 +1022,12 @@ svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',e
 
 /* ---------- other bindings ---------- */
 $('#pal').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTool(b.dataset.t,e.detail>=2)});
-docv.addEventListener('change',e=>{const i=e.target.closest('[data-f]');if(i)return setField(i.closest('tr').dataset.id,i.dataset.f,i.value);const j=e.target.closest('[data-r]');if(j)setRes(j.closest('tr').dataset.k,j.dataset.r,j.value)});
+docv.addEventListener('change',e=>{const g=e.target.closest('[data-gf]');if(g)return setGrp(g.closest('tr').dataset.gid,g.dataset.gf,g.value);const i=e.target.closest('[data-f]');if(i)return setField(i.closest('tr').dataset.id,i.dataset.f,i.value);const j=e.target.closest('[data-r]');if(j)setRes(j.closest('tr').dataset.k,j.dataset.r,j.value)});
 docv.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.et input')){e.preventDefault();e.target.blur()}});
 docv.addEventListener('click',e=>{
   if(e.target.closest('[data-act]'))return act(e.target.closest('[data-act]').dataset.act);
+  const tg=e.target.closest('[data-tog]');if(tg){const id=tg.dataset.tog;collapsed.has(id)?collapsed.delete(id):collapsed.add(id);return render()}
+  if(e.target.closest('[data-gdel]'))return delGroup(e.target.closest('tr').dataset.gid);
   if(e.target.closest('[data-off]'))return resDlg(e.target.closest('tr').dataset.k);
   if(e.target.closest('[data-rdel]'))return delRes(e.target.closest('tr').dataset.k);
   if(e.target.closest('[data-del]')){const id=e.target.closest('tr').dataset.id;sel=new Set([id]);selLink=null;return del()}
@@ -1499,20 +1056,20 @@ document.addEventListener('keydown',e=>{
   else if(view==='schedule'&&({v:'ptr',t:'task',m:'ms',l:'link'})[k])setTool(({v:'ptr',t:'task',m:'ms',l:'link'})[k]);
 });
 const paneRO=new ResizeObserver(()=>{if(view==='schedule'&&!drag&&S)renderSchedule()});paneRO.observe(pane);
+addEventListener('beforeunload',e=>{if(mode==='db'&&(Q.length||busy)){e.preventDefault();e.returnValue=''}});
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS[v]&&v!==view){view=v;closeMenu();render();pane.scrollTo(0,0)}});
 
 /* ---------- start ---------- */
 function start(h){
   h=h&&typeof h==='object'?h:{};
-  let local=null;try{local=JSON.parse(localStorage.getItem(LSK)||'null')}catch{}
-  S=local&&Array.isArray(local.tasks)?normAll(local):seed&&Array.isArray(seed.tasks)?normAll(seed):sample();
-  if(S.tasks.some(t=>t.x==null))arrange(S);
+  hotPid=okPid(h.pid)?h.pid:'';
+  S=blankPlan();placeholder=true;
   const hv=location.hash.slice(1);view=VIEWS[hv]?hv:VIEWS[h.view]?h.view:'schedule';
   zoom=+h.zoom||(innerWidth<700?.75:1);
   compute();render();status();connect();
 }
 const hot=window.claude&&window.claude.hot;
-hot&&hot.snapshot&&hot.snapshot(()=>({view,zoom}));
+hot&&hot.snapshot&&hot.snapshot(()=>({view,zoom,pid}));
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{});
 }
 </script>
